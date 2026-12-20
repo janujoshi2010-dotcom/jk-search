@@ -15,7 +15,6 @@
       flex-direction: column;
     }
 
-    /* Home Top Bar (like Google) */
     .home-top {
       display: flex;
       justify-content: flex-end;
@@ -44,7 +43,6 @@
       user-select: none;
     }
 
-    /* Home Center */
     .home {
       flex: 1;
       display: flex;
@@ -74,14 +72,14 @@
 
     .search-bar {
       width: 100%;
-      max-width: 584px;
+      max-width: 600px;
       height: 46px;
       background: #303134;
       border: 1px solid #5f6368;
       border-radius: 24px;
       display: flex;
       align-items: center;
-      padding: 0 14px 0 16px;
+      padding: 0 14px 0 18px;
       gap: 12px;
     }
     .search-bar:hover, .search-bar:focus-within {
@@ -99,7 +97,7 @@
     .icon-svg { width: 20px; height: 20px; flex-shrink: 0; color: #9aa0a6; }
 
     .home-btns {
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -115,197 +113,51 @@
       cursor: pointer;
     }
     .g-btn:hover { border-color: #5f6368; }
-    .lang-line {
-      margin-top: 24px;
-      font-size: 13px;
-      color: #bdc1c6;
-      text-align: center;
-    }
-    .lang-line span { color: #8ab4f8; margin: 0 4px; }
 
-    /* Results Header */
-    .results-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #202124;
-      border-bottom: 1px solid #3c4043;
-      padding: 18px 24px 0;
-    }
-    .rh-top {
+    .shortcuts {
+      margin-top: 28px;
       display: flex;
-      align-items: center;
-      gap: 28px;
+      gap: 14px;
       flex-wrap: wrap;
+      justify-content: center;
+      max-width: 600px;
     }
-    .rh-logo {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      cursor: pointer;
-      white-space: nowrap;
-      user-select: none;
-    }
-    .rh-logo span:nth-child(1) { color: #4285f4; }
-    .rh-logo span:nth-child(2) { color: #ea4335; }
-    .rh-logo span:nth-child(3) { color: #fbbc05; }
-    .rh-logo span:nth-child(4) { color: #4285f4; }
-    .rh-logo span:nth-child(5) { color: #34a853; }
-    .rh-logo span:nth-child(6) { color: #ea4335; }
-    .rh-logo span:nth-child(7) { color: #fbbc05; }
-    .rh-logo span:nth-child(8) { color: #34a853; }
-    .rh-logo .sp { display: inline-block; width: 6px; }
-
-    .rh-form {
-      flex: 1;
-      max-width: 690px;
-      min-width: 240px;
-      height: 44px;
-      background: #303134;
-      border-radius: 22px;
+    .shortcut {
+      width: 78px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 0 14px 0 18px;
-      gap: 10px;
-    }
-    .rh-form input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
+      gap: 6px;
+      text-decoration: none;
       color: #e8eaed;
-      font-size: 16px;
-    }
-    .rh-form button {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      color: #8ab4f8;
-      display: flex;
-      align-items: center;
-    }
-
-    .rh-tabs {
-      display: flex;
-      gap: 22px;
-      margin-top: 14px;
-      margin-left: 148px;
-      flex-wrap: wrap;
-    }
-    @media (max-width: 720px) { .rh-tabs { margin-left: 0; } }
-    .rh-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      color: #9aa0a6;
-      font-size: 14px;
-      padding: 0 4px 10px;
+      font-size: 12px;
       cursor: pointer;
     }
-    .rh-tab.active {
-      color: #8ab4f8;
-      border-bottom-color: #8ab4f8;
-    }
-
-    /* Results Body */
-    .results-body {
-      max-width: 720px;
-      margin-left: 172px;
-      padding: 14px 20px 40px;
-      flex: 1;
-    }
-    @media (max-width: 900px) { .results-body { margin-left: 0; } }
-    .stats {
-      font-size: 13px;
-      color: #9aa0a6;
-      margin-bottom: 22px;
-    }
-    .result-item { margin-bottom: 28px; }
-    .res-site-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-    .favicon {
-      width: 28px;
-      height: 28px;
+    .sc-circle {
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: #303134;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
       font-weight: 700;
-      color: #e8eaed;
-      flex-shrink: 0;
-    }
-    .res-site-name { font-size: 14px; color: #dadce0; line-height: 1.25; }
-    .res-url { font-size: 12px; color: #bdc1c6; line-height: 1.25; word-break: break-all; }
-    .res-title {
-      display: inline-block;
-      font-size: 20px;
+      font-size: 17px;
       color: #8ab4f8;
-      text-decoration: none;
-      margin: 2px 0 4px;
-      line-height: 1.3;
     }
-    .res-title:hover { text-decoration: underline; }
-    .res-snippet {
-      font-size: 14px;
-      color: #bdc1c6;
-      line-height: 1.58;
-    }
-    .sitelinks {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px 24px;
-      margin: 14px 0 0 24px;
-    }
-    .sitelink a {
-      color: #8ab4f8;
-      font-size: 16px;
-      text-decoration: none;
-    }
-    .sitelink a:hover { text-decoration: underline; }
-    .sitelink p {
-      font-size: 13px;
-      color: #9aa0a6;
-      margin-top: 3px;
-      line-height: 1.4;
-    }
+    .shortcut:hover .sc-circle { background: #3c4043; }
 
-    /* Images Grid */
-    .img-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
-    }
-    .img-card {
-      background: #303134;
-      border-radius: 10px;
-      overflow: hidden;
-      text-decoration: none;
-      color: #e8eaed;
-    }
-    .img-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-    }
-    .img-card div {
+    .hint {
+      margin-top: 18px;
       font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: #9aa0a6;
+      text-align: center;
     }
 
     footer {
       background: #171717;
       color: #9aa0a6;
-      font-size: 14px;
+      font-size: 13px;
     }
     .foot-top {
       padding: 12px 28px;
@@ -321,282 +173,123 @@
   </style>
 </head>
 <body>
-  <div id="root" style="display:flex;flex-direction:column;min-height:100vh;"></div>
+  <div class="home-top">
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://janu-joshi-cg-jk-stream.static.hf.space/" target="_blank" rel="noopener noreferrer">JK Stream</a>
+    <div class="avatar-dot">J</div>
+  </div>
+
+  <main class="home">
+    <div class="g-logo">
+      <span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>
+    </div>
+
+    <form class="search-bar" id="searchForm">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+      <input
+        type="text"
+        id="queryInput"
+        placeholder="Search JK Search or type a URL (http://, youtube.com...)"
+        autocomplete="off"
+        autofocus
+        required
+      />
+    </form>
+
+    <div class="home-btns">
+      <button class="g-btn" id="btnSearch">JK Search</button>
+      <button class="g-btn" id="btnOpenTop">Open Official Site</button>
+    </div>
+
+    <div class="shortcuts">
+      <a class="shortcut" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+        <div class="sc-circle">Y</div><span>YouTube</span>
+      </a>
+      <a class="shortcut" href="https://janu-joshi-cg-jk-stream.static.hf.space/" target="_blank" rel="noopener noreferrer">
+        <div class="sc-circle">J</div><span>JK Stream</span>
+      </a>
+      <a class="shortcut" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
+        <div class="sc-circle">W</div><span>WhatsApp</span>
+      </a>
+      <a class="shortcut" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+        <div class="sc-circle">I</div><span>Instagram</span>
+      </a>
+      <a class="shortcut" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+        <div class="sc-circle">G</div><span>GitHub</span>
+      </a>
+    </div>
+
+    <div class="hint">Type any website link (e.g. youtube.com or https://...) to open directly • Search any word for live web results</div>
+  </main>
+
+  <footer>
+    <div class="foot-top">India</div>
+    <div class="foot-bottom">
+      <span>JK Company • Made in India</span>
+      <span>Chrome-style Smart Search • Direct URL Open</span>
+    </div>
+  </footer>
 
   <script>
-    const root = document.getElementById("root");
-    let currentTab = "all";
-    let lastQuery = "";
+    const input = document.getElementById("queryInput");
+    const form = document.getElementById("searchForm");
 
-    const SITE_INDEX = [
-      {
-        keys: ["youtube", "yt", "you tube"],
-        name: "YouTube",
-        url: "https://www.youtube.com/",
-        title: "YouTube",
-        snippet: "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
-        sitelinks: [
-          { t: "YouTube Music", d: "Stream songs, albums, and playlists.", u: "https://music.youtube.com/" },
-          { t: "YouTube Shorts", d: "Watch short-form videos.", u: "https://www.youtube.com/shorts" },
-          { t: "YouTube Studio", d: "Manage your channel and videos.", u: "https://studio.youtube.com/" },
-          { t: "Subscriptions", d: "Latest uploads from your channels.", u: "https://www.youtube.com/feed/subscriptions" }
-        ]
-      },
-      {
-        keys: ["jk stream", "jkstream"],
-        name: "JK Stream",
-        url: "https://janu-joshi-cg-jk-stream.static.hf.space/",
-        title: "JK Stream — Video & Music Streaming",
-        snippet: "JK Company ka free, fast video and music streaming platform. Made in India.",
-        sitelinks: []
-      },
-      {
-        keys: ["instagram", "insta", "ig"],
-        name: "Instagram",
-        url: "https://www.instagram.com/",
-        title: "Instagram",
-        snippet: "Create an account or log in to Instagram. Share photos, Reels, and stories with friends.",
-        sitelinks: [{ t: "Reels", d: "Watch trending short videos.", u: "https://www.instagram.com/reels/" }]
-      },
-      {
-        keys: ["whatsapp", "whatsapp web", "wa"],
-        name: "WhatsApp",
-        url: "https://web.whatsapp.com/",
-        title: "WhatsApp Web",
-        snippet: "Quickly send and receive WhatsApp messages right from your computer browser.",
-        sitelinks: [{ t: "WhatsApp Download", d: "Get WhatsApp for Windows & Mobile.", u: "https://www.whatsapp.com/download" }]
-      },
-      {
-        keys: ["facebook", "fb"],
-        name: "Facebook",
-        url: "https://www.facebook.com/",
-        title: "Facebook — log in or sign up",
-        snippet: "Connect with friends, family and other people you know. Share photos and videos.",
-        sitelinks: []
-      },
-      {
-        keys: ["github", "git hub"],
-        name: "GitHub",
-        url: "https://github.com/",
-        title: "GitHub: Let’s build from here",
-        snippet: "GitHub is where developers build, share, and ship software together.",
-        sitelinks: []
-      },
-      {
-        keys: ["microsoft store", "ms store"],
-        name: "Microsoft Store",
-        url: "https://apps.microsoft.com/",
-        title: "Microsoft Store — Apps and Games for Windows",
-        snippet: "Discover and download Windows apps, utilities, and games.",
-        sitelinks: []
-      },
-      {
-        keys: ["wikipedia", "wiki"],
-        name: "Wikipedia",
-        url: "https://en.wikipedia.org/",
-        title: "Wikipedia, the free encyclopedia",
-        snippet: "Explore millions of free articles in English, Hindi, and other languages.",
-        sitelinks: []
+    const OFFICIAL_SITES = {
+      youtube: "https://www.youtube.com/",
+      yt: "https://www.youtube.com/",
+      "you tube": "https://www.youtube.com/",
+      "jk stream": "https://janu-joshi-cg-jk-stream.static.hf.space/",
+      jkstream: "https://janu-joshi-cg-jk-stream.static.hf.space/",
+      instagram: "https://www.instagram.com/",
+      insta: "https://www.instagram.com/",
+      whatsapp: "https://web.whatsapp.com/",
+      facebook: "https://www.facebook.com/",
+      fb: "https://www.facebook.com/",
+      github: "https://github.com/",
+      google: "https://www.google.com/",
+      gmail: "https://mail.google.com/"
+    };
+
+    function isDirectUrl(text) {
+      if (/^https?:\/\//i.test(text)) return text;
+      if (/^www\./i.test(text)) return "https://" + text;
+      // Domain like youtube.com, github.io, example.in (no spaces)
+      if (!text.includes(" ") && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(text)) {
+        return "https://" + text;
       }
-    ];
-
-    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-
-    function logoHTML() {
-      return `<span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>`;
+      return null;
     }
 
-    function searchSVG() {
-      return `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;
-    }
+    function smartGo(openOfficialOnly = false) {
+      const raw = input.value.trim();
+      if (!raw) return;
 
-    function renderHome() {
-      lastQuery = "";
-      root.innerHTML = `
-        <div class="home-top">
-          <a id="topImages">Images</a>
-          <a id="topApps">JK Stream</a>
-          <div class="avatar-dot">J</div>
-        </div>
-        <main class="home">
-          <div class="g-logo">${logoHTML()}</div>
-          <form class="search-bar" id="homeForm">
-            ${searchSVG()}
-            <input type="text" id="homeInput" placeholder="Search JK Search" autocomplete="off" autofocus required />
-          </form>
-          <div class="home-btns">
-            <button class="g-btn" id="btnSearch">JK Search</button>
-            <button class="g-btn" id="btnYT">I'm Feeling Lucky</button>
-          </div>
-          <div class="lang-line">
-            JK Search offered in: <span>English</span> <span>हिन्दी</span> <span>छत्तीसगढ़ी</span>
-          </div>
-        </main>
-        <footer>
-          <div class="foot-top">India</div>
-          <div class="foot-bottom">
-            <span>JK Company • Made in India</span>
-            <span>Privacy • No Tracking • No History</span>
-          </div>
-        </footer>
-      `;
-
-      const go = () => {
-        const q = document.getElementById("homeInput").value.trim();
-        if (q) runSearch(q);
-      };
-      document.getElementById("homeForm").addEventListener("submit", e => { e.preventDefault(); go(); });
-      document.getElementById("btnSearch").addEventListener("click", go);
-      document.getElementById("btnYT").addEventListener("click", () => { currentTab = "all"; runSearch("youtube"); });
-      document.getElementById("topImages").addEventListener("click", () => { currentTab = "images"; runSearch("India"); });
-      document.getElementById("topApps").addEventListener("click", () => { currentTab = "all"; runSearch("jk stream"); });
-    }
-
-    function getSiteMatches(q) {
-      const low = q.toLowerCase().trim();
-      return SITE_INDEX.filter(s => s.keys.some(k => low === k || low.includes(k) || k.includes(low)));
-    }
-
-    async function fetchKnowledge(q) {
-      const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=8`);
-      if (!r.ok) return [];
-      const d = await r.json();
-      return (d?.query?.search || []).map(x => ({
-        name: "Wikipedia",
-        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`,
-        title: `${x.title} - Wikipedia`,
-        snippet: x.snippet.replace(/<[^>]+>/g, "")
-      }));
-    }
-
-    async function fetchCode(q) {
-      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=6`);
-      if (!r.ok) return [];
-      const d = await r.json();
-      return (d?.items || []).map(x => ({
-        name: `GitHub • ${x.language || "Repository"}`,
-        url: x.html_url,
-        title: x.full_name,
-        snippet: x.description || "Open-source project on GitHub."
-      }));
-    }
-
-    async function fetchImages(q) {
-      const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=18&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&format=json&origin=*`);
-      if (!r.ok) return [];
-      const d = await r.json();
-      return Object.values(d?.query?.pages || {})
-        .filter(p => p.imageinfo?.[0]?.mime?.startsWith("image/"))
-        .map(p => ({
-          title: p.title.replace(/^File:/, ""),
-          image: p.imageinfo[0].thumburl || p.imageinfo[0].url,
-          url: p.imageinfo[0].url
-        }));
-    }
-
-    async function runSearch(q) {
-      lastQuery = q;
-      root.innerHTML = `
-        <header class="results-header">
-          <div class="rh-top">
-            <div class="rh-logo" id="rhLogo">${logoHTML()}</div>
-            <form class="rh-form" id="rhForm">
-              <input type="text" id="rhInput" value="${esc(q)}" autocomplete="off" required />
-              <button type="submit">${searchSVG()}</button>
-            </form>
-          </div>
-          <div class="rh-tabs">
-            <button class="rh-tab ${currentTab === "all" ? "active" : ""}" data-tab="all">All</button>
-            <button class="rh-tab ${currentTab === "images" ? "active" : ""}" data-tab="images">Images</button>
-            <button class="rh-tab ${currentTab === "code" ? "active" : ""}" data-tab="code">Code & Apps</button>
-          </div>
-        </header>
-        <main class="results-body" id="resBody">
-          <div class="stats">Searching JK Search...</div>
-        </main>
-        <footer>
-          <div class="foot-top">India</div>
-          <div class="foot-bottom">
-            <span>JK Search • JK Company</span>
-            <span>Private • No Tracking</span>
-          </div>
-        </footer>
-      `;
-
-      document.getElementById("rhLogo").addEventListener("click", renderHome);
-      document.getElementById("rhForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const nq = document.getElementById("rhInput").value.trim();
-        if (nq) runSearch(nq);
-      });
-      document.querySelectorAll(".rh-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          currentTab = btn.dataset.tab;
-          runSearch(lastQuery);
-        });
-      });
-
-      const resBody = document.getElementById("resBody");
-      const t0 = performance.now();
-
-      if (currentTab === "images") {
-        const imgs = await fetchImages(q).catch(() => []);
-        const sec = ((performance.now() - t0) / 1000).toFixed(2);
-        resBody.innerHTML = `
-          <div class="stats">About ${imgs.length} image results (${sec} seconds)</div>
-          <div class="img-grid">${
-            imgs.length
-              ? imgs.map(im => `<a class="img-card" href="${esc(im.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(im.image)}" loading="lazy" alt="${esc(im.title)}"/><div>${esc(im.title)}</div></a>`).join("")
-              : `<div class="res-snippet">No images found for "${esc(q)}".</div>`
-          }</div>`;
+      // 1. If user typed http://, https://, www., or domain.com -> open directly like Chrome
+      const direct = isDirectUrl(raw);
+      if (direct) {
+        window.open(direct, "_blank", "noopener,noreferrer");
         return;
       }
 
-      if (currentTab === "code") {
-        const code = await fetchCode(q).catch(() => []);
-        const sec = ((performance.now() - t0) / 1000).toFixed(2);
-        resBody.innerHTML = `
-          <div class="stats">About ${code.length} results (${sec} seconds)</div>
-          ${code.map(renderResultCard).join("") || `<div class="res-snippet">No code repositories found.</div>`}`;
+      // 2. If exact official site keyword -> open official site directly (no Wikipedia)
+      const low = raw.toLowerCase();
+      if (OFFICIAL_SITES[low] && (openOfficialOnly || low === "youtube" || low === "yt" || low === "jk stream" || low === "jkstream")) {
+        window.open(OFFICIAL_SITES[low], "_blank", "noopener,noreferrer");
         return;
       }
 
-      const topSites = getSiteMatches(q);
-      const [wiki, code] = await Promise.all([
-        fetchKnowledge(q).catch(() => []),
-        fetchCode(q).catch(() => [])
-      ]);
-      const all = [...topSites, ...wiki, ...code.slice(0, 3)];
-      const sec = ((performance.now() - t0) / 1000).toFixed(2);
-
-      resBody.innerHTML = `
-        <div class="stats">About ${all.length} results (${sec} seconds)</div>
-        ${all.length ? all.map(renderResultCard).join("") : `<div class="res-snippet">No results found for "${esc(q)}".</div>`}
-      `;
+      // 3. Otherwise -> live Google Search results (like Chrome address bar)
+      window.open("https://www.google.com/search?q=" + encodeURIComponent(raw), "_blank", "noopener,noreferrer");
     }
 
-    function renderResultCard(it) {
-      const letter = (it.name || "J")[0].toUpperCase();
-      const sl = (it.sitelinks && it.sitelinks.length)
-        ? `<div class="sitelinks">${it.sitelinks.map(s => `<div class="sitelink"><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><p>${esc(s.d)}</p></div>`).join("")}</div>`
-        : "";
-      return `
-        <div class="result-item">
-          <div class="res-site-row">
-            <div class="favicon">${esc(letter)}</div>
-            <div>
-              <div class="res-site-name">${esc(it.name)}</div>
-              <div class="res-url">${esc(it.url)}</div>
-            </div>
-          </div>
-          <a class="res-title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
-          <div class="res-snippet">${esc(it.snippet)}</div>
-          ${sl}
-        </div>
-      `;
-    }
-
-    renderHome();
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      smartGo(false);
+    });
+    document.getElementById("btnSearch").addEventListener("click", () => smartGo(false));
+    document.getElementById("btnOpenTop").addEventListener("click", () => smartGo(true));
   </script>
 </body>
 </html>
