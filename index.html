@@ -3,63 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK Search</title>
+  <title>JK Search — All-in-One Browser Home</title>
   <meta name="referrer" content="no-referrer" />
   <style>
+    :root {
+      --bg: #202124;
+      --surface: #303134;
+      --surface-hover: #3c4043;
+      --border: #5f6368;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #8ab4f8;
+      --footer: #171717;
+    }
+    body.theme-amoled { --bg: #000000; --surface: #121212; --surface-hover: #1e1e1e; --border: #333; --footer: #080808; }
+    body.theme-blue { --bg: #0b1220; --surface: #162238; --surface-hover: #1f304f; --border: #2c436b; --footer: #070c16; --accent: #38bdf8; }
+    body.theme-green { --bg: #0b1914; --surface: #142a22; --surface-hover: #1d3b30; --border: #2c5747; --footer: #07120e; --accent: #34d399; }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, "Segoe UI", sans-serif; }
     body {
-      background: #202124;
-      color: #e8eaed;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background 0.2s;
     }
 
+    /* Chrome-style Multi-Tab Bar */
+    .tab-bar {
+      background: var(--footer);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px 0;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--surface-hover);
+    }
+    .tab-item {
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px 10px 0 0;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 180px;
+    }
+    .tab-item.active {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .tab-close {
+      font-size: 13px;
+      opacity: 0.7;
+      padding: 0 2px;
+    }
+    .tab-close:hover { opacity: 1; color: #f87171; }
+    .tab-add {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .tab-add:hover { background: var(--surface); }
+
+    /* Top Action Bar */
     .home-top {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 16px;
-      padding: 14px 20px;
+      gap: 10px;
+      padding: 12px 18px;
       font-size: 13px;
+      flex-wrap: wrap;
     }
-    .home-top a {
-      color: #e8eaed;
+    .top-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .top-btn:hover { background: var(--surface-hover); border-color: var(--border); }
+    .lang-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 5px 10px;
+      font-size: 12px;
+      outline: none;
       cursor: pointer;
     }
-    .home-top a:hover { text-decoration: underline; }
     .avatar-dot {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #1a73e8;
       color: #fff;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
     }
 
+    /* Main Center */
     .home {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      margin-top: -50px;
+      padding: 18px;
     }
     .g-logo {
-      font-size: 72px;
+      font-size: 64px;
       font-weight: 700;
       letter-spacing: -2px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       user-select: none;
+      text-align: center;
     }
-    @media (max-width: 520px) { .g-logo { font-size: 52px; } }
+    @media (max-width: 520px) { .g-logo { font-size: 46px; } }
     .g-logo span:nth-child(1) { color: #4285f4; }
     .g-logo span:nth-child(2) { color: #ea4335; }
     .g-logo span:nth-child(3) { color: #fbbc05; }
@@ -68,59 +152,61 @@
     .g-logo span:nth-child(6) { color: #ea4335; }
     .g-logo span:nth-child(7) { color: #fbbc05; }
     .g-logo span:nth-child(8) { color: #34a853; }
-    .g-logo .sp { display: inline-block; width: 12px; }
+    .g-logo span:nth-child(9) { color: #4285f4; }
+    .g-logo .sp { display: inline-block; width: 10px; }
 
     .search-bar {
       width: 100%;
       max-width: 600px;
       height: 46px;
-      background: #303134;
-      border: 1px solid #5f6368;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 24px;
       display: flex;
       align-items: center;
       padding: 0 14px 0 18px;
-      gap: 12px;
+      gap: 10px;
     }
     .search-bar:hover, .search-bar:focus-within {
-      border-color: transparent;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      border-color: var(--accent);
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
     }
     .search-bar input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #e8eaed;
+      color: var(--text);
       font-size: 16px;
     }
-    .icon-svg { width: 20px; height: 20px; flex-shrink: 0; color: #9aa0a6; }
+    .icon-svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--muted); }
 
     .home-btns {
-      margin-top: 26px;
+      margin-top: 22px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .g-btn {
-      background: #303134;
-      border: 1px solid #303134;
-      color: #e8eaed;
-      font-size: 14px;
-      padding: 9px 18px;
-      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .g-btn:hover { border-color: #5f6368; }
+    .g-btn:hover { background: var(--surface-hover); border-color: var(--border); }
 
+    /* Quick Shortcuts */
     .shortcuts {
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 600px;
+      max-width: 640px;
     }
     .shortcut {
       width: 78px;
@@ -129,56 +215,161 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      color: #e8eaed;
+      color: var(--text);
       font-size: 12px;
       cursor: pointer;
+      background: transparent;
+      border: none;
     }
     .sc-circle {
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      background: #303134;
+      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 17px;
-      color: #8ab4f8;
+      font-size: 18px;
+      color: var(--accent);
     }
-    .shortcut:hover .sc-circle { background: #3c4043; }
+    .shortcut:hover .sc-circle { background: var(--surface-hover); }
 
-    .hint {
-      margin-top: 18px;
-      font-size: 12px;
-      color: #9aa0a6;
+    /* Quick Action Strip (Download, Share, Quick Share, Offline Game, Customize) */
+    .tool-strip {
+      margin-top: 22px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 660px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      padding: 20px;
+      color: var(--text);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { font-size: 18px; }
+    .close-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Offline Game Canvas */
+    #gameCanvas {
+      width: 100%;
+      height: 180px;
+      background: #141517;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .game-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Customize Swatches */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .theme-card {
+      background: var(--surface);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
       text-align: center;
+    }
+    .theme-card.active { border-color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a73e8;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      display: none;
+      z-index: 200;
     }
 
     footer {
-      background: #171717;
-      color: #9aa0a6;
-      font-size: 13px;
+      background: var(--footer);
+      color: var(--muted);
+      font-size: 12px;
     }
-    .foot-top {
-      padding: 12px 28px;
-      border-bottom: 1px solid #3c4043;
-    }
+    .foot-top { padding: 10px 24px; border-bottom: 1px solid var(--surface-hover); }
     .foot-bottom {
-      padding: 12px 28px;
+      padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
+  <!-- Multi-Tab Bar -->
+  <div class="tab-bar" id="tabBar">
+    <button class="tab-add" id="addTabBtn" title="New Tab">+</button>
+  </div>
+
+  <!-- Top Bar -->
   <div class="home-top">
-    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
-    <a href="https://janu-joshi-cg-jk-stream.static.hf.space/" target="_blank" rel="noopener noreferrer">JK Stream</a>
+    <button class="top-btn" id="openGameTop">🎮 <span data-i18n="offlineGame">Offline Game</span></button>
+    <button class="top-btn" id="openCustomizeTop">🎨 <span data-i18n="customize">Customize</span></button>
+    <select class="lang-select" id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="cg">छत्तीसगढ़ी</option>
+    </select>
     <div class="avatar-dot">J</div>
   </div>
 
+  <!-- Main Home -->
   <main class="home">
     <div class="g-logo">
       <span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>
@@ -199,8 +390,8 @@
     </form>
 
     <div class="home-btns">
-      <button class="g-btn" id="btnSearch">JK Search</button>
-      <button class="g-btn" id="btnOpenTop">Open Official Site</button>
+      <button class="g-btn" id="btnSearch" data-i18n="searchBtn">JK Search</button>
+      <button class="g-btn" id="btnOpenTop" data-i18n="openSiteBtn">Open Official Site</button>
     </div>
 
     <div class="shortcuts">
@@ -219,23 +410,232 @@
       <a class="shortcut" href="https://github.com/" target="_blank" rel="noopener noreferrer">
         <div class="sc-circle">G</div><span>GitHub</span>
       </a>
+      <button class="shortcut" id="scGameBtn">
+        <div class="sc-circle">🎮</div><span data-i18n="gameShort">Game</span>
+      </button>
     </div>
 
-    <div class="hint">Type any website link (e.g. youtube.com or https://...) to open directly • Search any word for live web results</div>
+    <!-- All Extra Options Strip -->
+    <div class="tool-strip">
+      <button class="top-btn" id="downloadBtn">⬇ <span data-i18n="download">Download Offline</span></button>
+      <button class="top-btn" id="shareBtn">🔗 <span data-i18n="share">Share</span></button>
+      <button class="top-btn" id="quickShareBtn">⚡ <span data-i18n="quickShare">Quick Share</span></button>
+      <button class="top-btn" id="newTabShortcut">➕ <span data-i18n="multiTab">New Tab</span></button>
+    </div>
   </main>
 
   <footer>
-    <div class="foot-top">India</div>
+    <div class="foot-top" data-i18n="country">India</div>
     <div class="foot-bottom">
-      <span>JK Company • Made in India</span>
-      <span>Chrome-style Smart Search • Direct URL Open</span>
+      <span data-i18n="brandFoot">JK Company • Made in India</span>
+      <span data-i18n="privacyFoot">Offline Ready • Multi-Tab • Quick Share</span>
     </div>
   </footer>
+
+  <!-- Offline Game Modal -->
+  <div class="modal-bg" id="gameModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🎮 JK Offline Runner</h3>
+        <button class="close-btn" id="closeGameBtn">✕</button>
+      </div>
+      <canvas id="gameCanvas" width="520" height="180"></canvas>
+      <div class="game-info">
+        <span id="gameScore">Score: 0 | Best: 0</span>
+        <div>
+          <button class="top-btn" id="jumpBtn">Jump (Space)</button>
+          <button class="top-btn" id="restartGameBtn">Restart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal-bg" id="customizeModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🎨 <span data-i18n="customizeTitle">Customize JK Search</span></h3>
+        <button class="close-btn" id="closeCustomizeBtn">✕</button>
+      </div>
+      <div class="theme-grid">
+        <button class="theme-card" data-theme="">Dark Classic</button>
+        <button class="theme-card" data-theme="theme-amoled">AMOLED Black</button>
+        <button class="theme-card" data-theme="theme-blue">Midnight Blue</button>
+        <button class="theme-card" data-theme="theme-green">Emerald Night</button>
+      </div>
+      <button class="top-btn" id="resetPrefsBtn">↺ Reset Default</button>
+    </div>
+  </div>
+
+  <!-- Quick Share Modal -->
+  <div class="modal-bg" id="quickShareModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚡ <span data-i18n="quickShare">Quick Share</span></h3>
+        <button class="close-btn" id="closeQuickShareBtn">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;" id="qsUrlText"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="top-btn" id="qsCopyBtn">📋 Copy Link</button>
+        <a class="top-btn" id="qsWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="top-btn" id="qsTelegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     const input = document.getElementById("queryInput");
     const form = document.getElementById("searchForm");
+    const toastEl = document.getElementById("toast");
 
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = "block";
+      setTimeout(() => { toastEl.style.display = "none"; }, 2200);
+    }
+
+    // ---------- LANGUAGE ----------
+    const I18N = {
+      en: {
+        placeholder: "Search JK Search or type a URL (http://, youtube.com...)",
+        searchBtn: "JK Search",
+        openSiteBtn: "Open Official Site",
+        offlineGame: "Offline Game",
+        customize: "Customize",
+        customizeTitle: "Customize JK Search",
+        download: "Download Offline",
+        share: "Share",
+        quickShare: "Quick Share",
+        multiTab: "New Tab",
+        gameShort: "Game",
+        country: "India",
+        brandFoot: "JK Company • Made in India",
+        privacyFoot: "Offline Ready • Multi-Tab • Quick Share"
+      },
+      hi: {
+        placeholder: "JK Search में खोजें या लिंक लिखें (http://, youtube.com...)",
+        searchBtn: "JK खोज",
+        openSiteBtn: "ऑफिशियल साइट खोलें",
+        offlineGame: "ऑफलाइन गेम",
+        customize: "कस्टमाइज़",
+        customizeTitle: "JK Search कस्टमाइज़ करें",
+        download: "ऑफलाइन डाउनलोड",
+        share: "शेयर",
+        quickShare: "क्विक शेयर",
+        multiTab: "नया टैब",
+        gameShort: "गेम",
+        country: "भारत",
+        brandFoot: "JK Company • भारत में निर्मित",
+        privacyFoot: "ऑफलाइन रेडी • मल्टी-टैब • क्विक शेयर"
+      },
+      cg: {
+        placeholder: "JK Search म खोजव या लिंक लिखव (http://, youtube.com...)",
+        searchBtn: "JK खोजव",
+        openSiteBtn: "असली साइट खोलव",
+        offlineGame: "ऑफलाइन गेम",
+        customize: "सजाव",
+        customizeTitle: "JK Search ला अपन हिसाब ले सजाव",
+        download: "ऑफलाइन डाउनलोड",
+        share: "भेजव",
+        quickShare: "तुरंत भेजव",
+        multiTab: "नवा टैब",
+        gameShort: "गेम",
+        country: "भारत • छत्तीसगढ़",
+        brandFoot: "JK Company • मेड इन इंडिया",
+        privacyFoot: "ऑफलाइन • मल्टी-टैब • क्विक शेयर"
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      input.placeholder = dict.placeholder;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      localStorage.setItem("jk_lang", lang);
+    }
+    const langSelect = document.getElementById("langSelect");
+    const savedLang = localStorage.getItem("jk_lang") || "en";
+    langSelect.value = savedLang;
+    applyLang(savedLang);
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
+
+    // ---------- THEME CUSTOMIZE ----------
+    function applyTheme(t) {
+      document.body.className = t || "";
+      document.querySelectorAll(".theme-card").forEach(c => {
+        c.classList.toggle("active", c.dataset.theme === (t || ""));
+      });
+      localStorage.setItem("jk_theme", t || "");
+    }
+    applyTheme(localStorage.getItem("jk_theme") || "");
+
+    const customizeModal = document.getElementById("customizeModal");
+    document.getElementById("openCustomizeTop").addEventListener("click", () => customizeModal.classList.add("open"));
+    document.getElementById("closeCustomizeBtn").addEventListener("click", () => customizeModal.classList.remove("open"));
+    document.querySelectorAll(".theme-card").forEach(c => {
+      c.addEventListener("click", () => {
+        applyTheme(c.dataset.theme);
+        showToast("Theme updated");
+      });
+    });
+    document.getElementById("resetPrefsBtn").addEventListener("click", () => {
+      applyTheme("");
+      langSelect.value = "en";
+      applyLang("en");
+      showToast("Reset to default");
+    });
+
+    // ---------- MULTI-TAB SYSTEM ----------
+    let tabs = [{ id: 1, title: "JK Search", query: "" }];
+    let activeTabId = 1;
+    let tabCounter = 2;
+
+    function renderTabs() {
+      const bar = document.getElementById("tabBar");
+      const addBtn = document.getElementById("addTabBtn");
+      bar.querySelectorAll(".tab-item").forEach(el => el.remove());
+
+      tabs.forEach(tab => {
+        const el = document.createElement("div");
+        el.className = "tab-item" + (tab.id === activeTabId ? " active" : "");
+        el.innerHTML = `<span>${tab.title}</span>${tabs.length > 1 ? '<span class="tab-close" title="Close">×</span>' : ""}`;
+        el.addEventListener("click", (e) => {
+          if (e.target.classList.contains("tab-close")) {
+            tabs = tabs.filter(t => t.id !== tab.id);
+            if (activeTabId === tab.id) activeTabId = tabs[0].id;
+            const cur = tabs.find(t => t.id === activeTabId);
+            input.value = cur ? cur.query : "";
+            renderTabs();
+            return;
+          }
+          const old = tabs.find(t => t.id === activeTabId);
+          if (old) old.query = input.value;
+          activeTabId = tab.id;
+          input.value = tab.query;
+          renderTabs();
+        });
+        bar.insertBefore(el, addBtn);
+      });
+    }
+    function addNewTab() {
+      const old = tabs.find(t => t.id === activeTabId);
+      if (old) old.query = input.value;
+      const id = tabCounter++;
+      tabs.push({ id, title: "New Tab", query: "" });
+      activeTabId = id;
+      input.value = "";
+      renderTabs();
+      input.focus();
+    }
+    document.getElementById("addTabBtn").addEventListener("click", addNewTab);
+    document.getElementById("newTabShortcut").addEventListener("click", addNewTab);
+    renderTabs();
+
+    // ---------- SMART SEARCH & DIRECT URL ----------
     const OFFICIAL_SITES = {
       youtube: "https://www.youtube.com/",
       yt: "https://www.youtube.com/",
@@ -255,7 +655,6 @@
     function isDirectUrl(text) {
       if (/^https?:\/\//i.test(text)) return text;
       if (/^www\./i.test(text)) return "https://" + text;
-      // Domain like youtube.com, github.io, example.in (no spaces)
       if (!text.includes(" ") && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(text)) {
         return "https://" + text;
       }
@@ -266,30 +665,143 @@
       const raw = input.value.trim();
       if (!raw) return;
 
-      // 1. If user typed http://, https://, www., or domain.com -> open directly like Chrome
+      const cur = tabs.find(t => t.id === activeTabId);
+      if (cur) {
+        cur.query = raw;
+        cur.title = raw.length > 14 ? raw.slice(0, 14) + "…" : raw;
+        renderTabs();
+      }
+
       const direct = isDirectUrl(raw);
       if (direct) {
         window.open(direct, "_blank", "noopener,noreferrer");
         return;
       }
-
-      // 2. If exact official site keyword -> open official site directly (no Wikipedia)
       const low = raw.toLowerCase();
       if (OFFICIAL_SITES[low] && (openOfficialOnly || low === "youtube" || low === "yt" || low === "jk stream" || low === "jkstream")) {
         window.open(OFFICIAL_SITES[low], "_blank", "noopener,noreferrer");
         return;
       }
-
-      // 3. Otherwise -> live Google Search results (like Chrome address bar)
       window.open("https://www.google.com/search?q=" + encodeURIComponent(raw), "_blank", "noopener,noreferrer");
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      smartGo(false);
-    });
+    form.addEventListener("submit", (e) => { e.preventDefault(); smartGo(false); });
     document.getElementById("btnSearch").addEventListener("click", () => smartGo(false));
     document.getElementById("btnOpenTop").addEventListener("click", () => smartGo(true));
+
+    // ---------- DOWNLOAD OFFLINE ----------
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const blob = new Blob([document.documentElement.outerHTML], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "JK_Search_Offline.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Saved JK_Search_Offline.html");
+    });
+
+    // ---------- SHARE & QUICK SHARE ----------
+    const shareUrl = () => location.href.startsWith("http") ? location.href : "https://janu-joshi-cg-jk-stream.static.hf.space/";
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = shareUrl();
+      if (navigator.share) {
+        try { await navigator.share({ title: "JK Search", url }); return; } catch {}
+      }
+      try { await navigator.clipboard.writeText(url); showToast("Link copied!"); } catch { showToast(url); }
+    });
+
+    const qsModal = document.getElementById("quickShareModal");
+    document.getElementById("quickShareBtn").addEventListener("click", () => {
+      const url = shareUrl();
+      document.getElementById("qsUrlText").textContent = url;
+      document.getElementById("qsWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent("JK Search: " + url);
+      document.getElementById("qsTelegram").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("JK Search");
+      qsModal.classList.add("open");
+    });
+    document.getElementById("closeQuickShareBtn").addEventListener("click", () => qsModal.classList.remove("open"));
+    document.getElementById("qsCopyBtn").addEventListener("click", async () => {
+      const url = shareUrl();
+      try { await navigator.clipboard.writeText(url); showToast("Copied to clipboard!"); } catch { showToast("Copy failed"); }
+    });
+
+    // ---------- OFFLINE GAME (JK RUNNER) ----------
+    const gameModal = document.getElementById("gameModal");
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("gameScore");
+
+    let gRunning = false, gRaf = null, score = 0, best = Number(localStorage.getItem("jk_best") || 0);
+    let dino = { x: 50, y: 130, w: 26, h: 28, vy: 0, jump: false };
+    let obs = { x: 520, y: 132, w: 18, h: 26, speed: 4.5 };
+
+    function resetGame() {
+      score = 0;
+      dino = { x: 50, y: 130, w: 26, h: 28, vy: 0, jump: false };
+      obs = { x: 520, y: 132, w: 18, h: 26, speed: 4.5 };
+      gRunning = true;
+      if (gRaf) cancelAnimationFrame(gRaf);
+      loopGame();
+    }
+    function doJump() {
+      if (!gRunning) { resetGame(); return; }
+      if (!dino.jump) { dino.vy = -10.5; dino.jump = true; }
+    }
+    function loopGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Ground
+      ctx.fillStyle = "#5f6368";
+      ctx.fillRect(0, 158, canvas.width, 2);
+
+      // Physics
+      dino.vy += 0.6;
+      dino.y += dino.vy;
+      if (dino.y >= 130) { dino.y = 130; dino.vy = 0; dino.jump = false; }
+
+      obs.x -= obs.speed;
+      if (obs.x < -20) {
+        obs.x = 520 + Math.random() * 120;
+        score++;
+        obs.speed = Math.min(9.5, 4.5 + score * 0.15);
+        if (score > best) { best = score; localStorage.setItem("jk_best", best); }
+      }
+
+      // Draw dino
+      ctx.fillStyle = "#8ab4f8";
+      ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
+
+      // Draw obstacle
+      ctx.fillStyle = "#ea4335";
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+
+      scoreEl.textContent = `Score: ${score} | Best: ${best}`;
+
+      // Collision
+      if (dino.x < obs.x + obs.w && dino.x + dino.w > obs.x && dino.y < obs.y + obs.h && dino.y + dino.h > obs.y) {
+        gRunning = false;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 20px Arial";
+        ctx.fillText("Game Over! Press Restart", 145, 90);
+        return;
+      }
+      gRaf = requestAnimationFrame(loopGame);
+    }
+
+    function openGame() { gameModal.classList.add("open"); resetGame(); }
+    function closeGame() { gameModal.classList.remove("open"); gRunning = false; if (gRaf) cancelAnimationFrame(gRaf); }
+
+    document.getElementById("openGameTop").addEventListener("click", openGame);
+    document.getElementById("scGameBtn").addEventListener("click", openGame);
+    document.getElementById("closeGameBtn").addEventListener("click", closeGame);
+    document.getElementById("jumpBtn").addEventListener("click", doJump);
+    document.getElementById("restartGameBtn").addEventListener("click", resetGame);
+    canvas.addEventListener("click", doJump);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && gameModal.classList.contains("open")) {
+        e.preventDefault();
+        doJump();
+      }
+    });
   </script>
 </body>
 </html>
