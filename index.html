@@ -3,124 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK Search — Private Web Search</title>
+  <title>JK Search — Your Private Search Engine</title>
   <meta name="referrer" content="no-referrer" />
   <style>
+    :root {
+      --bg: #070b14;
+      --panel: #101726;
+      --card: #151f33;
+      --border: #253450;
+      --accent: #38bdf8;
+      --accent2: #0284c7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
     body {
-      background: #0b0f19;
-      color: #f1f5f9;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
     }
-    .brand { text-align: center; margin-bottom: 24px; }
-    .brand h1 { font-size: 46px; letter-spacing: 1px; color: #38bdf8; }
-    .brand p { font-size: 14px; color: #94a3b8; margin-top: 6px; }
-    .search-box {
-      width: 100%;
-      max-width: 680px;
-      background: #131b2e;
-      border: 1px solid #26334d;
-      border-radius: 30px;
-      padding: 8px 12px;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .topbar {
+      max-width: 1050px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .search-form {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 5px 6px 5px 18px;
       gap: 8px;
     }
-    .search-box input {
+    .search-form input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #fff;
-      font-size: 16px;
-      padding: 10px 8px;
+      color: var(--text);
+      font-size: 15px;
     }
-    .search-box button {
-      background: #0ea5e9;
+    .search-form button {
+      background: var(--accent2);
       color: #fff;
       border: none;
-      border-radius: 22px;
-      padding: 10px 22px;
-      font-size: 15px;
-      font-weight: 600;
+      border-radius: 24px;
+      padding: 9px 22px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .search-box button:hover { background: #0284c7; }
-    .engines {
+    .search-form button:hover { background: var(--accent); color: #06101d; }
+    .tabs {
+      max-width: 1050px;
+      margin: 12px auto 0;
       display: flex;
+      gap: 8px;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 18px;
     }
-    .engine-btn {
-      background: #162036;
-      color: #cbd5e1;
-      border: 1px solid #26334d;
+    .tab {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 7px 15px;
+      padding: 6px 15px;
       font-size: 13px;
       cursor: pointer;
     }
-    .engine-btn.active {
-      background: #0ea5e9;
-      color: #fff;
-      border-color: #0ea5e9;
+    .tab.active {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+      font-weight: 700;
     }
-    .footer {
-      position: fixed;
-      bottom: 14px;
-      font-size: 12px;
-      color: #64748b;
+    main {
+      flex: 1;
+      max-width: 1050px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+    .home-hero {
       text-align: center;
+      padding: 80px 10px 30px;
+    }
+    .home-hero h1 { font-size: 54px; color: var(--accent); letter-spacing: 1px; }
+    .home-hero p { color: var(--muted); margin-top: 10px; font-size: 15px; }
+    .quick-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .status {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card .source { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .card .title { font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; }
+    .card .title:hover { text-decoration: underline; }
+    .card .snippet { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    .card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #0b111d;
+    }
+    .card .actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-sm:hover { border-color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="brand">
-    <h1>JK Search</h1>
-    <p>Private • No Tracking • No History • Made in India</p>
-  </div>
+  <header>
+    <div class="topbar">
+      <a class="logo" id="homeBtn">JK Search</a>
+      <form class="search-form" id="searchForm">
+        <input type="text" id="q" placeholder="Search anything on JK Search..." autocomplete="off" required />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="all">All Results</button>
+      <button class="tab" data-tab="knowledge">Knowledge</button>
+      <button class="tab" data-tab="images">Images</button>
+      <button class="tab" data-tab="code">Code & Apps</button>
+    </div>
+  </header>
 
-  <form class="search-box" id="searchForm">
-    <input type="text" id="query" placeholder="Search the web privately..." autocomplete="off" required />
-    <button type="submit">Search</button>
-  </form>
+  <main id="app">
+    <div class="home-hero">
+      <h1>JK Search</h1>
+      <p>100% Independent • Zero Tracking • No History Saved • Made in India</p>
+      <div class="quick-pills">
+        <button class="pill" data-q="India">India</button>
+        <button class="pill" data-q="Chhattisgarh">Chhattisgarh</button>
+        <button class="pill" data-q="Python programming">Python</button>
+        <button class="pill" data-q="Windows 11">Windows 11</button>
+        <button class="pill" data-q="ISRO">ISRO</button>
+      </div>
+    </div>
+  </main>
 
-  <div class="engines" id="engines">
-    <button class="engine-btn active" data-url="https://duckduckgo.com/?q=">Private (DuckDuckGo)</button>
-    <button class="engine-btn" data-url="https://www.google.com/search?q=">Google</button>
-    <button class="engine-btn" data-url="https://www.bing.com/search?q=">Bing</button>
-    <button class="engine-btn" data-url="https://search.brave.com/search?q=">Brave</button>
-    <button class="engine-btn" data-url="https://en.wikipedia.org/wiki/Special:Search?search=">Wikipedia</button>
-  </div>
-
-  <div class="footer">JK Company • Zero Cookies & Zero Search History</div>
+  <footer>JK Company • Private Search Engine • Zero Cookies & Zero Tracking</footer>
 
   <script>
-    let currentEngine = "https://duckduckgo.com/?q=";
-    const buttons = document.querySelectorAll(".engine-btn");
+    const app = document.getElementById("app");
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("q");
+    const tabs = document.querySelectorAll(".tab");
+    let currentTab = "all";
+    let lastQuery = "";
 
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentEngine = btn.dataset.url;
+    tabs.forEach(t => {
+      t.addEventListener("click", () => {
+        tabs.forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        currentTab = t.dataset.tab;
+        if (lastQuery) runSearch(lastQuery);
       });
     });
 
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = document.getElementById("query").value.trim();
-      if (!q) return;
-      const url = currentEngine + encodeURIComponent(q);
-      window.open(url, "_blank", "noopener,noreferrer");
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      lastQuery = "";
+      input.value = "";
+      app.innerHTML = `
+        <div class="home-hero">
+          <h1>JK Search</h1>
+          <p>100% Independent • Zero Tracking • No History Saved • Made in India</p>
+          <div class="quick-pills">
+            <button class="pill" data-q="India">India</button>
+            <button class="pill" data-q="Chhattisgarh">Chhattisgarh</button>
+            <button class="pill" data-q="Python programming">Python</button>
+            <button class="pill" data-q="Windows 11">Windows 11</button>
+            <button class="pill" data-q="ISRO">ISRO</button>
+          </div>
+        </div>`;
+      bindPills();
     });
+
+    function bindPills() {
+      document.querySelectorAll(".pill").forEach(p => {
+        p.addEventListener("click", () => {
+          input.value = p.dataset.q;
+          runSearch(p.dataset.q);
+        });
+      });
+    }
+    bindPills();
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      runSearch(q);
+    });
+
+    function esc(s = "") {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    async function fetchKnowledge(q) {
+      const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=10`;
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data?.query?.search || []).map(item => ({
+        source: "JK Knowledge",
+        title: item.title,
+        snippet: item.snippet.replace(/<[^>]+>/g, ""),
+        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g, "_"))}`
+      }));
+    }
+
+    async function fetchImages(q) {
+      const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`;
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const pages = Object.values(data?.query?.pages || {});
+      return pages
+        .filter(p => p.imageinfo && p.imageinfo[0]?.mime?.startsWith("image/"))
+        .map(p => ({
+          source: "JK Images",
+          title: p.title.replace(/^File:/, ""),
+          snippet: "High-resolution public media result",
+          image: p.imageinfo[0].thumburl || p.imageinfo[0].url,
+          url: p.imageinfo[0].url
+        }));
+    }
+
+    async function fetchCode(q) {
+      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=8`;
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data?.items || []).map(r => ({
+        source: `JK Code • ${r.language || "Project"}`,
+        title: r.full_name,
+        snippet: r.description || "Open-source project repository",
+        url: r.html_url
+      }));
+    }
+
+    async function runSearch(q) {
+      lastQuery = q;
+      app.innerHTML = `<div class="status">Searching JK Search index for "<b>${esc(q)}</b>"...</div>`;
+
+      let items = [];
+      try {
+        if (currentTab === "knowledge") {
+          items = await fetchKnowledge(q);
+        } else if (currentTab === "images") {
+          items = await fetchImages(q);
+        } else if (currentTab === "code") {
+          items = await fetchCode(q);
+        } else {
+          const [know, code] = await Promise.all([
+            fetchKnowledge(q).catch(() => []),
+            fetchCode(q).catch(() => [])
+          ]);
+          items = [...know, ...code.slice(0, 4)];
+        }
+      } catch {
+        items = [];
+      }
+
+      const cardsHtml = items.length
+        ? items.map(it => `
+            <article class="card">
+              <div class="source">${esc(it.source)}</div>
+              ${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />` : ""}
+              <a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
+              <div class="snippet">${esc(it.snippet)}</div>
+              <div class="actions">
+                <a class="btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Open Page</a>
+                <button class="btn-sm" onclick="navigator.clipboard?.writeText('${esc(it.url)}')">Copy Link</button>
+              </div>
+            </article>
+          `).join("")
+        : `<div class="card"><div class="snippet">No results found in JK Search for "${esc(q)}". Try a different keyword.</div></div>`;
+
+      app.innerHTML = `
+        <div class="status">
+          <span><b>${items.length}</b> results in JK Search for "<b>${esc(q)}</b>"</span>
+          <span>Section: <b>${esc(currentTab.toUpperCase())}</b></span>
+        </div>
+        <div class="grid">${cardsHtml}</div>`;
+    }
   </script>
 </body>
 </html>
