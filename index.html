@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK Search — All-in-One Browser Home</title>
+  <title>JK Search</title>
   <meta name="referrer" content="no-referrer" />
   <style>
     :root {
@@ -30,7 +30,7 @@
       transition: background 0.2s;
     }
 
-    /* Chrome-style Multi-Tab Bar */
+    /* Multi-Tab Bar */
     .tab-bar {
       background: var(--footer);
       display: flex;
@@ -58,11 +58,7 @@
       color: var(--text);
       font-weight: 600;
     }
-    .tab-close {
-      font-size: 13px;
-      opacity: 0.7;
-      padding: 0 2px;
-    }
+    .tab-close { font-size: 13px; opacity: 0.7; padding: 0 2px; }
     .tab-close:hover { opacity: 1; color: #f87171; }
     .tab-add {
       background: transparent;
@@ -78,7 +74,7 @@
     }
     .tab-add:hover { background: var(--surface); }
 
-    /* Top Action Bar */
+    /* Home Top Bar */
     .home-top {
       display: flex;
       justify-content: flex-end;
@@ -126,7 +122,7 @@
       user-select: none;
     }
 
-    /* Main Center */
+    /* Home View */
     .home {
       flex: 1;
       display: flex;
@@ -136,24 +132,24 @@
       padding: 18px;
     }
     .g-logo {
-      font-size: 64px;
+      font-size: 68px;
       font-weight: 700;
       letter-spacing: -2px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       user-select: none;
-      text-align: center;
+      cursor: pointer;
     }
-    @media (max-width: 520px) { .g-logo { font-size: 46px; } }
-    .g-logo span:nth-child(1) { color: #4285f4; }
-    .g-logo span:nth-child(2) { color: #ea4335; }
-    .g-logo span:nth-child(3) { color: #fbbc05; }
-    .g-logo span:nth-child(4) { color: #4285f4; }
-    .g-logo span:nth-child(5) { color: #34a853; }
-    .g-logo span:nth-child(6) { color: #ea4335; }
-    .g-logo span:nth-child(7) { color: #fbbc05; }
-    .g-logo span:nth-child(8) { color: #34a853; }
-    .g-logo span:nth-child(9) { color: #4285f4; }
-    .g-logo .sp { display: inline-block; width: 10px; }
+    @media (max-width: 520px) { .g-logo { font-size: 48px; } }
+    .g-logo span:nth-child(1), .rh-logo span:nth-child(1) { color: #4285f4; }
+    .g-logo span:nth-child(2), .rh-logo span:nth-child(2) { color: #ea4335; }
+    .g-logo span:nth-child(3), .rh-logo span:nth-child(3) { color: #fbbc05; }
+    .g-logo span:nth-child(4), .rh-logo span:nth-child(4) { color: #4285f4; }
+    .g-logo span:nth-child(5), .rh-logo span:nth-child(5) { color: #34a853; }
+    .g-logo span:nth-child(6), .rh-logo span:nth-child(6) { color: #ea4335; }
+    .g-logo span:nth-child(7), .rh-logo span:nth-child(7) { color: #fbbc05; }
+    .g-logo span:nth-child(8), .rh-logo span:nth-child(8) { color: #34a853; }
+    .g-logo span:nth-child(9), .rh-logo span:nth-child(9) { color: #4285f4; }
+    .sp { display: inline-block; width: 10px; }
 
     .search-bar {
       width: 100%;
@@ -199,7 +195,6 @@
     }
     .g-btn:hover { background: var(--surface-hover); border-color: var(--border); }
 
-    /* Quick Shortcuts */
     .shortcuts {
       margin-top: 26px;
       display: flex;
@@ -235,7 +230,6 @@
     }
     .shortcut:hover .sc-circle { background: var(--surface-hover); }
 
-    /* Quick Action Strip (Download, Share, Quick Share, Offline Game, Customize) */
     .tool-strip {
       margin-top: 22px;
       display: flex;
@@ -243,6 +237,152 @@
       flex-wrap: wrap;
       justify-content: center;
       max-width: 660px;
+    }
+
+    /* Results View (Google Photocopy Layout) */
+    .results-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--surface-hover);
+      padding: 16px 24px 0;
+    }
+    .rh-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .rh-logo {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .rh-logo .sp { width: 6px; }
+    .rh-form {
+      flex: 1;
+      max-width: 660px;
+      min-width: 220px;
+      height: 44px;
+      background: var(--surface);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px 0 18px;
+      gap: 10px;
+    }
+    .rh-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 16px;
+    }
+    .rh-form button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+    }
+    .rh-tabs {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px;
+      margin-left: 140px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 720px) { .rh-tabs { margin-left: 0; } }
+    .rh-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 0 4px 10px;
+      cursor: pointer;
+    }
+    .rh-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .results-body {
+      max-width: 720px;
+      margin-left: 164px;
+      padding: 16px 20px 40px;
+      flex: 1;
+    }
+    @media (max-width: 900px) { .results-body { margin-left: 0; } }
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .result-item { margin-bottom: 26px; }
+    .res-site-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .favicon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .res-site-name { font-size: 14px; color: var(--text); line-height: 1.25; }
+    .res-url { font-size: 12px; color: var(--muted); line-height: 1.25; word-break: break-all; }
+    .res-title {
+      display: inline-block;
+      font-size: 20px;
+      color: var(--accent);
+      text-decoration: none;
+      margin: 2px 0 4px;
+      line-height: 1.3;
+    }
+    .res-title:hover { text-decoration: underline; }
+    .res-snippet { font-size: 14px; color: #bdc1c6; line-height: 1.55; }
+    .sitelinks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px 24px;
+      margin: 12px 0 0 22px;
+    }
+    .sitelink a { color: var(--accent); font-size: 16px; text-decoration: none; }
+    .sitelink a:hover { text-decoration: underline; }
+    .sitelink p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .img-card {
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .img-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .img-card div {
+      font-size: 12px;
+      padding: 6px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Modals */
@@ -272,7 +412,6 @@
       align-items: center;
       margin-bottom: 14px;
     }
-    .modal-head h3 { font-size: 18px; }
     .close-btn {
       background: var(--surface);
       color: var(--text);
@@ -283,8 +422,6 @@
       cursor: pointer;
       font-size: 16px;
     }
-
-    /* Offline Game Canvas */
     #gameCanvas {
       width: 100%;
       height: 180px;
@@ -301,8 +438,6 @@
       font-size: 13px;
       color: var(--muted);
     }
-
-    /* Customize Swatches */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -320,8 +455,6 @@
       text-align: center;
     }
     .theme-card.active { border-color: var(--accent); }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 60px;
@@ -335,12 +468,7 @@
       display: none;
       z-index: 200;
     }
-
-    footer {
-      background: var(--footer);
-      color: var(--muted);
-      font-size: 12px;
-    }
+    footer { background: var(--footer); color: var(--muted); font-size: 12px; }
     .foot-top { padding: 10px 24px; border-bottom: 1px solid var(--surface-hover); }
     .foot-bottom {
       padding: 10px 24px;
@@ -357,7 +485,7 @@
     <button class="tab-add" id="addTabBtn" title="New Tab">+</button>
   </div>
 
-  <!-- Top Bar -->
+  <!-- Top Utility Bar -->
   <div class="home-top">
     <button class="top-btn" id="openGameTop">🎮 <span data-i18n="offlineGame">Offline Game</span></button>
     <button class="top-btn" id="openCustomizeTop">🎨 <span data-i18n="customize">Customize</span></button>
@@ -369,66 +497,14 @@
     <div class="avatar-dot">J</div>
   </div>
 
-  <!-- Main Home -->
-  <main class="home">
-    <div class="g-logo">
-      <span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>
-    </div>
-
-    <form class="search-bar" id="searchForm">
-      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-      </svg>
-      <input
-        type="text"
-        id="queryInput"
-        placeholder="Search JK Search or type a URL (http://, youtube.com...)"
-        autocomplete="off"
-        autofocus
-        required
-      />
-    </form>
-
-    <div class="home-btns">
-      <button class="g-btn" id="btnSearch" data-i18n="searchBtn">JK Search</button>
-      <button class="g-btn" id="btnOpenTop" data-i18n="openSiteBtn">Open Official Site</button>
-    </div>
-
-    <div class="shortcuts">
-      <a class="shortcut" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
-        <div class="sc-circle">Y</div><span>YouTube</span>
-      </a>
-      <a class="shortcut" href="https://janu-joshi-cg-jk-stream.static.hf.space/" target="_blank" rel="noopener noreferrer">
-        <div class="sc-circle">J</div><span>JK Stream</span>
-      </a>
-      <a class="shortcut" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
-        <div class="sc-circle">W</div><span>WhatsApp</span>
-      </a>
-      <a class="shortcut" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-        <div class="sc-circle">I</div><span>Instagram</span>
-      </a>
-      <a class="shortcut" href="https://github.com/" target="_blank" rel="noopener noreferrer">
-        <div class="sc-circle">G</div><span>GitHub</span>
-      </a>
-      <button class="shortcut" id="scGameBtn">
-        <div class="sc-circle">🎮</div><span data-i18n="gameShort">Game</span>
-      </button>
-    </div>
-
-    <!-- All Extra Options Strip -->
-    <div class="tool-strip">
-      <button class="top-btn" id="downloadBtn">⬇ <span data-i18n="download">Download Offline</span></button>
-      <button class="top-btn" id="shareBtn">🔗 <span data-i18n="share">Share</span></button>
-      <button class="top-btn" id="quickShareBtn">⚡ <span data-i18n="quickShare">Quick Share</span></button>
-      <button class="top-btn" id="newTabShortcut">➕ <span data-i18n="multiTab">New Tab</span></button>
-    </div>
-  </main>
+  <!-- Dynamic Content (Home or Results) -->
+  <div id="viewRoot" style="display:flex;flex-direction:column;flex:1;"></div>
 
   <footer>
     <div class="foot-top" data-i18n="country">India</div>
     <div class="foot-bottom">
       <span data-i18n="brandFoot">JK Company • Made in India</span>
-      <span data-i18n="privacyFoot">Offline Ready • Multi-Tab • Quick Share</span>
+      <span data-i18n="privacyFoot">100% Own Search • Zero Tracking • Offline Ready</span>
     </div>
   </footer>
 
@@ -486,15 +562,20 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const input = document.getElementById("queryInput");
-    const form = document.getElementById("searchForm");
+    const viewRoot = document.getElementById("viewRoot");
     const toastEl = document.getElementById("toast");
+    const langSelect = document.getElementById("langSelect");
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.style.display = "block";
       setTimeout(() => { toastEl.style.display = "none"; }, 2200);
     }
+
+    const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    const logoHTML = () => `<span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>`;
+    const searchSVG = () => `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;
 
     // ---------- LANGUAGE ----------
     const I18N = {
@@ -512,7 +593,7 @@
         gameShort: "Game",
         country: "India",
         brandFoot: "JK Company • Made in India",
-        privacyFoot: "Offline Ready • Multi-Tab • Quick Share"
+        privacyFoot: "100% Own Search • Zero Tracking • Offline Ready"
       },
       hi: {
         placeholder: "JK Search में खोजें या लिंक लिखें (http://, youtube.com...)",
@@ -528,7 +609,7 @@
         gameShort: "गेम",
         country: "भारत",
         brandFoot: "JK Company • भारत में निर्मित",
-        privacyFoot: "ऑफलाइन रेडी • मल्टी-टैब • क्विक शेयर"
+        privacyFoot: "100% खुद का सर्च • कोई ट्रैकिंग नहीं"
       },
       cg: {
         placeholder: "JK Search म खोजव या लिंक लिखव (http://, youtube.com...)",
@@ -544,55 +625,110 @@
         gameShort: "गेम",
         country: "भारत • छत्तीसगढ़",
         brandFoot: "JK Company • मेड इन इंडिया",
-        privacyFoot: "ऑफलाइन • मल्टी-टैब • क्विक शेयर"
+        privacyFoot: "100% अपन सर्च • कोनो ट्रैकिंग नई"
       }
     };
 
+    function t(key) {
+      const lang = langSelect.value || "en";
+      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    }
+
     function applyLang(lang) {
-      const dict = I18N[lang] || I18N.en;
-      input.placeholder = dict.placeholder;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
+        if (I18N[lang]?.[key]) el.textContent = I18N[lang][key];
       });
+      const inp = document.getElementById("queryInput");
+      if (inp) inp.placeholder = t("placeholder");
       localStorage.setItem("jk_lang", lang);
     }
-    const langSelect = document.getElementById("langSelect");
-    const savedLang = localStorage.getItem("jk_lang") || "en";
-    langSelect.value = savedLang;
-    applyLang(savedLang);
-    langSelect.addEventListener("change", () => applyLang(langSelect.value));
 
-    // ---------- THEME CUSTOMIZE ----------
-    function applyTheme(t) {
-      document.body.className = t || "";
-      document.querySelectorAll(".theme-card").forEach(c => {
-        c.classList.toggle("active", c.dataset.theme === (t || ""));
-      });
-      localStorage.setItem("jk_theme", t || "");
+    // ---------- OFFICIAL SITE INDEX (Shows #1 Top Result) ----------
+    const SITE_INDEX = [
+      {
+        keys: ["youtube", "yt", "you tube", "youtbe", "utube"],
+        name: "YouTube",
+        url: "https://www.youtube.com/",
+        title: "YouTube",
+        snippet: "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+        sitelinks: [
+          { t: "YouTube Music", d: "Stream songs, albums, and playlists.", u: "https://music.youtube.com/" },
+          { t: "YouTube Shorts", d: "Watch short-form videos.", u: "https://www.youtube.com/shorts" },
+          { t: "YouTube Studio", d: "Manage your channel and videos.", u: "https://studio.youtube.com/" },
+          { t: "Subscriptions", d: "Latest uploads from your channels.", u: "https://www.youtube.com/feed/subscriptions" }
+        ]
+      },
+      {
+        keys: ["jk stream", "jkstream", "jk"],
+        name: "JK Stream",
+        url: "https://janu-joshi-cg-jk-stream.static.hf.space/",
+        title: "JK Stream — Video & Music Streaming",
+        snippet: "JK Company ka free, fast video and music streaming platform. Made in India.",
+        sitelinks: []
+      },
+      {
+        keys: ["instagram", "insta", "ig"],
+        name: "Instagram",
+        url: "https://www.instagram.com/",
+        title: "Instagram",
+        snippet: "Create an account or log in to Instagram. Share photos, Reels, and stories with friends.",
+        sitelinks: [{ t: "Reels", d: "Watch trending short videos.", u: "https://www.instagram.com/reels/" }]
+      },
+      {
+        keys: ["whatsapp", "whatsapp web", "wa"],
+        name: "WhatsApp",
+        url: "https://web.whatsapp.com/",
+        title: "WhatsApp Web",
+        snippet: "Quickly send and receive WhatsApp messages right from your computer browser.",
+        sitelinks: [{ t: "WhatsApp Download", d: "Get WhatsApp for Windows & Mobile.", u: "https://www.whatsapp.com/download" }]
+      },
+      {
+        keys: ["facebook", "fb"],
+        name: "Facebook",
+        url: "https://www.facebook.com/",
+        title: "Facebook — log in or sign up",
+        snippet: "Connect with friends, family and other people you know. Share photos and videos.",
+        sitelinks: []
+      },
+      {
+        keys: ["github", "git hub"],
+        name: "GitHub",
+        url: "https://github.com/",
+        title: "GitHub: Let’s build from here",
+        snippet: "GitHub is where developers build, share, and ship software together.",
+        sitelinks: []
+      },
+      {
+        keys: ["microsoft store", "ms store"],
+        name: "Microsoft Store",
+        url: "https://apps.microsoft.com/",
+        title: "Microsoft Store — Apps and Games for Windows",
+        snippet: "Discover and download Windows apps, utilities, and games.",
+        sitelinks: []
+      }
+    ];
+
+    function isDirectUrl(text) {
+      if (/^https?:\/\//i.test(text)) return text;
+      if (/^www\./i.test(text)) return "https://" + text;
+      if (!text.includes(" ") && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(text)) return "https://" + text;
+      return null;
     }
-    applyTheme(localStorage.getItem("jk_theme") || "");
 
-    const customizeModal = document.getElementById("customizeModal");
-    document.getElementById("openCustomizeTop").addEventListener("click", () => customizeModal.classList.add("open"));
-    document.getElementById("closeCustomizeBtn").addEventListener("click", () => customizeModal.classList.remove("open"));
-    document.querySelectorAll(".theme-card").forEach(c => {
-      c.addEventListener("click", () => {
-        applyTheme(c.dataset.theme);
-        showToast("Theme updated");
-      });
-    });
-    document.getElementById("resetPrefsBtn").addEventListener("click", () => {
-      applyTheme("");
-      langSelect.value = "en";
-      applyLang("en");
-      showToast("Reset to default");
-    });
+    function getSiteMatches(q) {
+      const low = q.toLowerCase().trim();
+      return SITE_INDEX.filter(s => s.keys.some(k => low === k || low.includes(k) || (k.length > 2 && k.includes(low))));
+    }
 
     // ---------- MULTI-TAB SYSTEM ----------
-    let tabs = [{ id: 1, title: "JK Search", query: "" }];
+    let tabs = [{ id: 1, title: "JK Search", query: "", mode: "home", tab: "all" }];
     let activeTabId = 1;
     let tabCounter = 2;
+
+    function getActiveTab() {
+      return tabs.find(t => t.id === activeTabId) || tabs[0];
+    }
 
     function renderTabs() {
       const bar = document.getElementById("tabBar");
@@ -602,95 +738,268 @@
       tabs.forEach(tab => {
         const el = document.createElement("div");
         el.className = "tab-item" + (tab.id === activeTabId ? " active" : "");
-        el.innerHTML = `<span>${tab.title}</span>${tabs.length > 1 ? '<span class="tab-close" title="Close">×</span>' : ""}`;
+        el.innerHTML = `<span>${esc(tab.title)}</span>${tabs.length > 1 ? '<span class="tab-close" title="Close">×</span>' : ""}`;
         el.addEventListener("click", (e) => {
           if (e.target.classList.contains("tab-close")) {
-            tabs = tabs.filter(t => t.id !== tab.id);
+            tabs = tabs.filter(x => x.id !== tab.id);
             if (activeTabId === tab.id) activeTabId = tabs[0].id;
-            const cur = tabs.find(t => t.id === activeTabId);
-            input.value = cur ? cur.query : "";
-            renderTabs();
+            renderCurrentTab();
             return;
           }
-          const old = tabs.find(t => t.id === activeTabId);
-          if (old) old.query = input.value;
           activeTabId = tab.id;
-          input.value = tab.query;
-          renderTabs();
+          renderCurrentTab();
         });
         bar.insertBefore(el, addBtn);
       });
     }
+
     function addNewTab() {
-      const old = tabs.find(t => t.id === activeTabId);
-      if (old) old.query = input.value;
       const id = tabCounter++;
-      tabs.push({ id, title: "New Tab", query: "" });
+      tabs.push({ id, title: "New Tab", query: "", mode: "home", tab: "all" });
       activeTabId = id;
-      input.value = "";
-      renderTabs();
-      input.focus();
+      renderCurrentTab();
     }
     document.getElementById("addTabBtn").addEventListener("click", addNewTab);
-    document.getElementById("newTabShortcut").addEventListener("click", addNewTab);
-    renderTabs();
 
-    // ---------- SMART SEARCH & DIRECT URL ----------
-    const OFFICIAL_SITES = {
-      youtube: "https://www.youtube.com/",
-      yt: "https://www.youtube.com/",
-      "you tube": "https://www.youtube.com/",
-      "jk stream": "https://janu-joshi-cg-jk-stream.static.hf.space/",
-      jkstream: "https://janu-joshi-cg-jk-stream.static.hf.space/",
-      instagram: "https://www.instagram.com/",
-      insta: "https://www.instagram.com/",
-      whatsapp: "https://web.whatsapp.com/",
-      facebook: "https://www.facebook.com/",
-      fb: "https://www.facebook.com/",
-      github: "https://github.com/",
-      google: "https://www.google.com/",
-      gmail: "https://mail.google.com/"
-    };
-
-    function isDirectUrl(text) {
-      if (/^https?:\/\//i.test(text)) return text;
-      if (/^www\./i.test(text)) return "https://" + text;
-      if (!text.includes(" ") && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(text)) {
-        return "https://" + text;
+    function renderCurrentTab() {
+      renderTabs();
+      const cur = getActiveTab();
+      if (cur.mode === "results" && cur.query) {
+        runSearch(cur.query, cur.tab, true);
+      } else {
+        renderHome();
       }
-      return null;
     }
 
-    function smartGo(openOfficialOnly = false) {
-      const raw = input.value.trim();
-      if (!raw) return;
+    // ---------- HOME VIEW ----------
+    function renderHome() {
+      const cur = getActiveTab();
+      cur.mode = "home";
+      cur.title = "JK Search";
+      renderTabs();
 
-      const cur = tabs.find(t => t.id === activeTabId);
-      if (cur) {
-        cur.query = raw;
-        cur.title = raw.length > 14 ? raw.slice(0, 14) + "…" : raw;
-        renderTabs();
-      }
+      viewRoot.innerHTML = `
+        <main class="home">
+          <div class="g-logo">${logoHTML()}</div>
+          <form class="search-bar" id="homeForm">
+            ${searchSVG()}
+            <input type="text" id="queryInput" value="${esc(cur.query)}" placeholder="${esc(t("placeholder"))}" autocomplete="off" autofocus required />
+          </form>
+          <div class="home-btns">
+            <button class="g-btn" id="btnSearch" data-i18n="searchBtn">${esc(t("searchBtn"))}</button>
+            <button class="g-btn" id="btnOpenTop" data-i18n="openSiteBtn">${esc(t("openSiteBtn"))}</button>
+          </div>
+          <div class="shortcuts">
+            <a class="shortcut" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">Y</div><span>YouTube</span></a>
+            <a class="shortcut" href="https://janu-joshi-cg-jk-stream.static.hf.space/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">J</div><span>JK Stream</span></a>
+            <a class="shortcut" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">W</div><span>WhatsApp</span></a>
+            <a class="shortcut" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">I</div><span>Instagram</span></a>
+            <a class="shortcut" href="https://github.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">G</div><span>GitHub</span></a>
+            <button class="shortcut" id="scGameBtn"><div class="sc-circle">🎮</div><span data-i18n="gameShort">${esc(t("gameShort"))}</span></button>
+          </div>
+          <div class="tool-strip">
+            <button class="top-btn" id="downloadBtn">⬇ <span data-i18n="download">${esc(t("download"))}</span></button>
+            <button class="top-btn" id="shareBtn">🔗 <span data-i18n="share">${esc(t("share"))}</span></button>
+            <button class="top-btn" id="quickShareBtn">⚡ <span data-i18n="quickShare">${esc(t("quickShare"))}</span></button>
+            <button class="top-btn" id="newTabShortcut">➕ <span data-i18n="multiTab">${esc(t("multiTab"))}</span></button>
+          </div>
+        </main>
+      `;
 
-      const direct = isDirectUrl(raw);
-      if (direct) {
-        window.open(direct, "_blank", "noopener,noreferrer");
-        return;
-      }
-      const low = raw.toLowerCase();
-      if (OFFICIAL_SITES[low] && (openOfficialOnly || low === "youtube" || low === "yt" || low === "jk stream" || low === "jkstream")) {
-        window.open(OFFICIAL_SITES[low], "_blank", "noopener,noreferrer");
-        return;
-      }
-      window.open("https://www.google.com/search?q=" + encodeURIComponent(raw), "_blank", "noopener,noreferrer");
+      const go = (openOfficialOnly = false) => {
+        const raw = document.getElementById("queryInput").value.trim();
+        if (!raw) return;
+        const direct = isDirectUrl(raw);
+        if (direct) {
+          window.open(direct, "_blank", "noopener,noreferrer");
+          return;
+        }
+        if (openOfficialOnly) {
+          const matches = getSiteMatches(raw);
+          if (matches.length) {
+            window.open(matches[0].url, "_blank", "noopener,noreferrer");
+            return;
+          }
+        }
+        runSearch(raw, "all", false);
+      };
+
+      document.getElementById("homeForm").addEventListener("submit", e => { e.preventDefault(); go(false); });
+      document.getElementById("btnSearch").addEventListener("click", () => go(false));
+      document.getElementById("btnOpenTop").addEventListener("click", () => go(true));
+      document.getElementById("scGameBtn").addEventListener("click", openGame);
+      document.getElementById("downloadBtn").addEventListener("click", doDownload);
+      document.getElementById("shareBtn").addEventListener("click", doShare);
+      document.getElementById("quickShareBtn").addEventListener("click", openQuickShare);
+      document.getElementById("newTabShortcut").addEventListener("click", addNewTab);
     }
 
-    form.addEventListener("submit", (e) => { e.preventDefault(); smartGo(false); });
-    document.getElementById("btnSearch").addEventListener("click", () => smartGo(false));
-    document.getElementById("btnOpenTop").addEventListener("click", () => smartGo(true));
+    // ---------- FETCH RESULTS (No Google Redirect) ----------
+    async function fetchKnowledge(q) {
+      const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=8`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return (d?.query?.search || []).map(x => ({
+        name: "Wikipedia",
+        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`,
+        title: `${x.title} - Wikipedia`,
+        snippet: x.snippet.replace(/<[^>]+>/g, "")
+      }));
+    }
 
-    // ---------- DOWNLOAD OFFLINE ----------
-    document.getElementById("downloadBtn").addEventListener("click", () => {
+    async function fetchCode(q) {
+      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=6`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return (d?.items || []).map(x => ({
+        name: `GitHub • ${x.language || "Repository"}`,
+        url: x.html_url,
+        title: x.full_name,
+        snippet: x.description || "Open-source project on GitHub."
+      }));
+    }
+
+    async function fetchImages(q) {
+      const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=18&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&format=json&origin=*`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return Object.values(d?.query?.pages || {})
+        .filter(p => p.imageinfo?.[0]?.mime?.startsWith("image/"))
+        .map(p => ({
+          title: p.title.replace(/^File:/, ""),
+          image: p.imageinfo[0].thumburl || p.imageinfo[0].url,
+          url: p.imageinfo[0].url
+        }));
+    }
+
+    function renderResultCard(it) {
+      const letter = (it.name || "J")[0].toUpperCase();
+      const sl = (it.sitelinks && it.sitelinks.length)
+        ? `<div class="sitelinks">${it.sitelinks.map(s => `<div class="sitelink"><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><p>${esc(s.d)}</p></div>`).join("")}</div>`
+        : "";
+      return `
+        <div class="result-item">
+          <div class="res-site-row">
+            <div class="favicon">${esc(letter)}</div>
+            <div>
+              <div class="res-site-name">${esc(it.name)}</div>
+              <div class="res-url">${esc(it.url)}</div>
+            </div>
+          </div>
+          <a class="res-title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
+          <div class="res-snippet">${esc(it.snippet)}</div>
+          ${sl}
+        </div>
+      `;
+    }
+
+    async function runSearch(q, section = "all", keepTab = false) {
+      const cur = getActiveTab();
+      cur.query = q;
+      cur.mode = "results";
+      cur.tab = section;
+      if (!keepTab) cur.title = q.length > 14 ? q.slice(0, 14) + "…" : q;
+      renderTabs();
+
+      viewRoot.innerHTML = `
+        <header class="results-header">
+          <div class="rh-top">
+            <div class="rh-logo" id="rhLogo">${logoHTML()}</div>
+            <form class="rh-form" id="rhForm">
+              <input type="text" id="rhInput" value="${esc(q)}" autocomplete="off" required />
+              <button type="submit">${searchSVG()}</button>
+            </form>
+          </div>
+          <div class="rh-tabs">
+            <button class="rh-tab ${section === "all" ? "active" : ""}" data-tab="all">All</button>
+            <button class="rh-tab ${section === "images" ? "active" : ""}" data-tab="images">Images</button>
+            <button class="rh-tab ${section === "code" ? "active" : ""}" data-tab="code">Code & Apps</button>
+          </div>
+        </header>
+        <main class="results-body" id="resBody">
+          <div class="stats">Searching JK Search...</div>
+        </main>
+      `;
+
+      document.getElementById("rhLogo").addEventListener("click", renderHome);
+      document.getElementById("rhForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const raw = document.getElementById("rhInput").value.trim();
+        if (!raw) return;
+        const direct = isDirectUrl(raw);
+        if (direct) {
+          window.open(direct, "_blank", "noopener,noreferrer");
+          return;
+        }
+        runSearch(raw, cur.tab, false);
+      });
+      document.querySelectorAll(".rh-tab").forEach(btn => {
+        btn.addEventListener("click", () => runSearch(cur.query, btn.dataset.tab, true));
+      });
+
+      const resBody = document.getElementById("resBody");
+      const t0 = performance.now();
+
+      if (section === "images") {
+        const imgs = await fetchImages(q).catch(() => []);
+        const sec = ((performance.now() - t0) / 1000).toFixed(2);
+        resBody.innerHTML = `
+          <div class="stats">About ${imgs.length} image results (${sec} seconds)</div>
+          <div class="img-grid">${
+            imgs.length
+              ? imgs.map(im => `<a class="img-card" href="${esc(im.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(im.image)}" loading="lazy" alt="${esc(im.title)}"/><div>${esc(im.title)}</div></a>`).join("")
+              : `<div class="res-snippet">No images found for "${esc(q)}".</div>`
+          }</div>`;
+        return;
+      }
+
+      if (section === "code") {
+        const code = await fetchCode(q).catch(() => []);
+        const sec = ((performance.now() - t0) / 1000).toFixed(2);
+        resBody.innerHTML = `
+          <div class="stats">About ${code.length} results (${sec} seconds)</div>
+          ${code.map(renderResultCard).join("") || `<div class="res-snippet">No code repositories found.</div>`}`;
+        return;
+      }
+
+      const topSites = getSiteMatches(q);
+      const [wiki, code] = await Promise.all([
+        fetchKnowledge(q).catch(() => []),
+        fetchCode(q).catch(() => [])
+      ]);
+      const all = [...topSites, ...wiki, ...code.slice(0, 3)];
+      const sec = ((performance.now() - t0) / 1000).toFixed(2);
+
+      resBody.innerHTML = `
+        <div class="stats">About ${all.length} results (${sec} seconds)</div>
+        ${all.length ? all.map(renderResultCard).join("") : `<div class="res-snippet">No results found for "${esc(q)}".</div>`}
+      `;
+    }
+
+    // ---------- THEME ----------
+    function applyTheme(th) {
+      document.body.className = th || "";
+      document.querySelectorAll(".theme-card").forEach(c => c.classList.toggle("active", c.dataset.theme === (th || "")));
+      localStorage.setItem("jk_theme", th || "");
+    }
+    applyTheme(localStorage.getItem("jk_theme") || "");
+
+    const customizeModal = document.getElementById("customizeModal");
+    document.getElementById("openCustomizeTop").addEventListener("click", () => customizeModal.classList.add("open"));
+    document.getElementById("closeCustomizeBtn").addEventListener("click", () => customizeModal.classList.remove("open"));
+    document.querySelectorAll(".theme-card").forEach(c => c.addEventListener("click", () => {
+      applyTheme(c.dataset.theme);
+      showToast("Theme updated");
+    }));
+    document.getElementById("resetPrefsBtn").addEventListener("click", () => {
+      applyTheme("");
+      langSelect.value = "en";
+      applyLang("en");
+      showToast("Reset to default");
+    });
+
+    // ---------- DOWNLOAD & SHARE ----------
+    function doDownload() {
       const blob = new Blob([document.documentElement.outerHTML], { type: "text/html" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -698,39 +1007,31 @@
       a.click();
       URL.revokeObjectURL(a.href);
       showToast("Saved JK_Search_Offline.html");
-    });
-
-    // ---------- SHARE & QUICK SHARE ----------
-    const shareUrl = () => location.href.startsWith("http") ? location.href : "https://janu-joshi-cg-jk-stream.static.hf.space/";
-
-    document.getElementById("shareBtn").addEventListener("click", async () => {
+    }
+    const shareUrl = () => location.href.startsWith("http") ? location.href : "https://janujoshi2010-dotcom.github.io/jk-search/";
+    async function doShare() {
       const url = shareUrl();
-      if (navigator.share) {
-        try { await navigator.share({ title: "JK Search", url }); return; } catch {}
-      }
+      if (navigator.share) { try { await navigator.share({ title: "JK Search", url }); return; } catch {} }
       try { await navigator.clipboard.writeText(url); showToast("Link copied!"); } catch { showToast(url); }
-    });
-
+    }
     const qsModal = document.getElementById("quickShareModal");
-    document.getElementById("quickShareBtn").addEventListener("click", () => {
+    function openQuickShare() {
       const url = shareUrl();
       document.getElementById("qsUrlText").textContent = url;
       document.getElementById("qsWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent("JK Search: " + url);
       document.getElementById("qsTelegram").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("JK Search");
       qsModal.classList.add("open");
-    });
+    }
     document.getElementById("closeQuickShareBtn").addEventListener("click", () => qsModal.classList.remove("open"));
     document.getElementById("qsCopyBtn").addEventListener("click", async () => {
-      const url = shareUrl();
-      try { await navigator.clipboard.writeText(url); showToast("Copied to clipboard!"); } catch { showToast("Copy failed"); }
+      try { await navigator.clipboard.writeText(shareUrl()); showToast("Copied!"); } catch { showToast("Copy failed"); }
     });
 
-    // ---------- OFFLINE GAME (JK RUNNER) ----------
+    // ---------- OFFLINE GAME ----------
     const gameModal = document.getElementById("gameModal");
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const scoreEl = document.getElementById("gameScore");
-
     let gRunning = false, gRaf = null, score = 0, best = Number(localStorage.getItem("jk_best") || 0);
     let dino = { x: 50, y: 130, w: 26, h: 28, vy: 0, jump: false };
     let obs = { x: 520, y: 132, w: 18, h: 26, speed: 4.5 };
@@ -749,15 +1050,11 @@
     }
     function loopGame() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // Ground
       ctx.fillStyle = "#5f6368";
       ctx.fillRect(0, 158, canvas.width, 2);
-
-      // Physics
       dino.vy += 0.6;
       dino.y += dino.vy;
       if (dino.y >= 130) { dino.y = 130; dino.vy = 0; dino.jump = false; }
-
       obs.x -= obs.speed;
       if (obs.x < -20) {
         obs.x = 520 + Math.random() * 120;
@@ -765,18 +1062,11 @@
         obs.speed = Math.min(9.5, 4.5 + score * 0.15);
         if (score > best) { best = score; localStorage.setItem("jk_best", best); }
       }
-
-      // Draw dino
       ctx.fillStyle = "#8ab4f8";
       ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
-
-      // Draw obstacle
       ctx.fillStyle = "#ea4335";
       ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
-
       scoreEl.textContent = `Score: ${score} | Best: ${best}`;
-
-      // Collision
       if (dino.x < obs.x + obs.w && dino.x + dino.w > obs.x && dino.y < obs.y + obs.h && dino.y + dino.h > obs.y) {
         gRunning = false;
         ctx.fillStyle = "#ffffff";
@@ -786,22 +1076,23 @@
       }
       gRaf = requestAnimationFrame(loopGame);
     }
-
     function openGame() { gameModal.classList.add("open"); resetGame(); }
     function closeGame() { gameModal.classList.remove("open"); gRunning = false; if (gRaf) cancelAnimationFrame(gRaf); }
-
     document.getElementById("openGameTop").addEventListener("click", openGame);
-    document.getElementById("scGameBtn").addEventListener("click", openGame);
     document.getElementById("closeGameBtn").addEventListener("click", closeGame);
     document.getElementById("jumpBtn").addEventListener("click", doJump);
     document.getElementById("restartGameBtn").addEventListener("click", resetGame);
     canvas.addEventListener("click", doJump);
-    window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && gameModal.classList.contains("open")) {
-        e.preventDefault();
-        doJump();
-      }
+    window.addEventListener("keydown", e => {
+      if (e.code === "Space" && gameModal.classList.contains("open")) { e.preventDefault(); doJump(); }
     });
+
+    // Init
+    const savedLang = localStorage.getItem("jk_lang") || "en";
+    langSelect.value = savedLang;
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
+    renderCurrentTab();
+    applyLang(savedLang);
   </script>
 </body>
 </html>
