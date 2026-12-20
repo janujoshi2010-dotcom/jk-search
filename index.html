@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK Search</title>
+  <title>JK Browser — Private Browser & JK Search</title>
   <meta name="referrer" content="no-referrer" />
   <style>
     :root {
@@ -14,30 +14,23 @@
       --text: #e8eaed;
       --muted: #9aa0a6;
       --accent: #8ab4f8;
-      --footer: #171717;
+      --bar: #171717;
     }
-    body.theme-amoled { --bg: #000000; --surface: #121212; --surface-hover: #1e1e1e; --border: #333; --footer: #080808; }
-    body.theme-blue { --bg: #0b1220; --surface: #162238; --surface-hover: #1f304f; --border: #2c436b; --footer: #070c16; --accent: #38bdf8; }
-    body.theme-green { --bg: #0b1914; --surface: #142a22; --surface-hover: #1d3b30; --border: #2c5747; --footer: #07120e; --accent: #34d399; }
-    body.private-mode { --bg: #12101a; --surface: #1f1b2e; --surface-hover: #2d2742; --border: #6d28d9; --accent: #c4b5fd; --footer: #0b0910; }
+    body.theme-amoled { --bg: #000; --surface: #121212; --surface-hover: #1e1e1e; --border: #333; --bar: #080808; }
+    body.theme-blue { --bg: #0b1220; --surface: #162238; --surface-hover: #1f304f; --border: #2c436b; --bar: #070c16; --accent: #38bdf8; }
+    body.theme-green { --bg: #0b1914; --surface: #142a22; --surface-hover: #1d3b30; --border: #2c5747; --bar: #07120e; --accent: #34d399; }
+    body.private-mode { --bg: #12101a; --surface: #1f1b2e; --surface-hover: #2d2742; --border: #6d28d9; --accent: #c4b5fd; --bar: #0b0910; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, "Segoe UI", sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background 0.2s;
-    }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* Multi-Tab Bar */
+    /* Chrome-like Tab Bar */
     .tab-bar {
-      background: var(--footer);
+      background: var(--bar);
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 10px 0;
+      padding: 6px 8px 0;
       overflow-x: auto;
       border-bottom: 1px solid var(--surface-hover);
     }
@@ -52,86 +45,54 @@
       gap: 8px;
       cursor: pointer;
       white-space: nowrap;
-      max-width: 180px;
+      max-width: 190px;
     }
     .tab-item.active { background: var(--bg); color: var(--text); font-weight: 600; }
-    .tab-close { font-size: 13px; opacity: 0.7; padding: 0 2px; }
+    .tab-close { font-size: 13px; opacity: 0.7; }
     .tab-close:hover { opacity: 1; color: #f87171; }
     .tab-add {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 18px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      cursor: pointer;
-      margin-bottom: 4px;
-      flex-shrink: 0;
+      background: transparent; border: none; color: var(--text);
+      width: 28px; height: 28px; border-radius: 50%; font-size: 18px; cursor: pointer; margin-bottom: 4px;
     }
     .tab-add:hover { background: var(--surface); }
 
-    /* Top Bar */
-    .home-top {
+    /* Chrome-like Address & Toolbar */
+    .nav-bar {
+      background: var(--bg);
+      padding: 8px 12px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 18px;
-      font-size: 13px;
+      gap: 8px;
+      border-bottom: 1px solid var(--surface-hover);
       flex-wrap: wrap;
     }
-    .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .top-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid transparent;
-      border-radius: 18px;
-      padding: 6px 12px;
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .nav-btn {
+      background: var(--surface); color: var(--text); border: 1px solid transparent;
+      border-radius: 16px; height: 32px; padding: 0 10px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
     }
-    .top-btn:hover { background: var(--surface-hover); border-color: var(--border); }
-    .top-btn.active-private { background: #5b21b6; border-color: #a78bfa; color: #fff; }
-
+    .nav-btn:hover { background: var(--surface-hover); border-color: var(--border); }
+    .nav-btn.active-priv { background: #5b21b6; border-color: #a78bfa; color: #fff; }
+    .omni-box {
+      flex: 1; min-width: 200px; height: 34px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 18px; display: flex; align-items: center; padding: 0 12px; gap: 8px;
+    }
+    .omni-box input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 14px; }
+    .omni-go { background: transparent; border: none; color: var(--accent); font-weight: 700; cursor: pointer; font-size: 13px; }
     .avatar-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #1a73e8;
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      border: 2px solid transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%; background: #1a73e8; color: #fff;
+      border: 2px solid transparent; font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .avatar-btn:hover { border-color: var(--accent); }
 
-    /* Home */
+    /* Workspace */
+    .workspace { flex: 1; display: flex; flex-direction: column; }
+
+    /* Home Search View */
     .home {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
     }
-    .g-logo {
-      font-size: 68px;
-      font-weight: 700;
-      letter-spacing: -2px;
-      margin-bottom: 18px;
-      user-select: none;
-      cursor: pointer;
-    }
-    @media (max-width: 520px) { .g-logo { font-size: 46px; } }
+    .g-logo { font-size: 64px; font-weight: 700; letter-spacing: -2px; margin-bottom: 16px; user-select: none; }
     .g-logo span:nth-child(1), .rh-logo span:nth-child(1) { color: #4285f4; }
     .g-logo span:nth-child(2), .rh-logo span:nth-child(2) { color: #ea4335; }
     .g-logo span:nth-child(3), .rh-logo span:nth-child(3) { color: #fbbc05; }
@@ -141,295 +102,132 @@
     .g-logo span:nth-child(7), .rh-logo span:nth-child(7) { color: #fbbc05; }
     .g-logo span:nth-child(8), .rh-logo span:nth-child(8) { color: #34a853; }
     .g-logo span:nth-child(9), .rh-logo span:nth-child(9) { color: #4285f4; }
-    .sp { display: inline-block; width: 10px; }
+    .sp { display: inline-block; width: 9px; }
 
-    .private-badge {
-      display: none;
-      font-size: 12px;
-      color: #ddd6fe;
-      background: #4c1d95;
-      padding: 4px 12px;
-      border-radius: 14px;
-      margin-bottom: 12px;
+    .priv-banner {
+      display: none; background: #4c1d95; color: #ede9fe; font-size: 12px;
+      padding: 4px 12px; border-radius: 14px; margin-bottom: 12px;
     }
-    body.private-mode .private-badge { display: inline-block; }
+    body.private-mode .priv-banner { display: inline-block; }
 
-    .search-bar {
-      width: 100%;
-      max-width: 600px;
-      height: 46px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      padding: 0 14px 0 18px;
-      gap: 10px;
+    .home-search {
+      width: 100%; max-width: 580px; height: 46px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 24px; display: flex; align-items: center; padding: 0 14px 0 18px; gap: 10px;
     }
-    .search-bar:hover, .search-bar:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-    }
-    .search-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-size: 16px;
-    }
-    .icon-svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--muted); }
+    .home-search input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 16px; }
+    .home-btns { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .g-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 16px; font-size: 13px; cursor: pointer; }
+    .g-btn:hover { background: var(--surface-hover); }
 
-    .home-btns {
-      margin-top: 20px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .g-btn {
-      background: var(--surface);
-      border: 1px solid var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .g-btn:hover { background: var(--surface-hover); border-color: var(--border); }
+    .shortcuts { margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 620px; }
+    .sc { width: 76px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; background: transparent; border: none; color: var(--text); }
+    .sc-dot { width: 46px; height: 46px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: var(--accent); }
 
-    .shortcuts {
-      margin-top: 24px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 640px;
-    }
-    .shortcut {
-      width: 76px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-    }
-    .sc-circle {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 18px;
-      color: var(--accent);
-    }
-    .shortcut:hover .sc-circle { background: var(--surface-hover); }
-
-    .tool-strip {
-      margin-top: 22px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 680px;
-    }
-
-    /* Results View */
-    .results-header {
-      background: var(--bg);
-      border-bottom: 1px solid var(--surface-hover);
-      padding: 14px 20px 0;
-    }
-    .rh-top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .rh-logo { font-size: 25px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .rh-logo .sp { width: 5px; }
-    .rh-form {
-      flex: 1;
-      max-width: 660px;
-      min-width: 220px;
-      height: 44px;
-      background: var(--surface);
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      padding: 0 14px 0 18px;
-      gap: 10px;
-    }
-    .rh-form input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 16px; }
-    .rh-form button { background: transparent; border: none; cursor: pointer; color: var(--accent); display: flex; align-items: center; }
-    .rh-tabs { display: flex; gap: 20px; margin-top: 12px; margin-left: 136px; flex-wrap: wrap; }
-    @media (max-width: 720px) { .rh-tabs { margin-left: 0; } }
-    .rh-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      color: var(--muted);
-      font-size: 14px;
-      padding: 0 4px 10px;
-      cursor: pointer;
-    }
-    .rh-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-    .results-body {
-      max-width: 720px;
-      margin-left: 156px;
-      padding: 16px 20px 40px;
-      flex: 1;
-    }
-    @media (max-width: 900px) { .results-body { margin-left: 0; } }
-    .stats { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
-    .result-item { margin-bottom: 26px; }
-    .res-site-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .favicon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-    .res-site-name { font-size: 14px; color: var(--text); }
-    .res-url { font-size: 12px; color: var(--muted); word-break: break-all; }
-    .res-title {
-      display: inline-block;
-      font-size: 20px;
-      color: var(--accent);
-      text-decoration: none;
-      margin: 2px 0 4px;
-      cursor: pointer;
-    }
+    /* Results & Reader View */
+    .res-wrap { max-width: 820px; width: 100%; margin: 18px auto; padding: 0 18px 40px; }
+    .stats { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .res-card { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--surface-hover); }
+    .res-site { font-size: 12px; color: var(--muted); }
+    .res-title { color: var(--accent); font-size: 19px; font-weight: 600; cursor: pointer; display: inline-block; margin: 3px 0; }
     .res-title:hover { text-decoration: underline; }
-    .res-snippet { font-size: 14px; color: #bdc1c6; line-height: 1.55; }
-    .sitelinks {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px 24px;
-      margin: 12px 0 0 22px;
-    }
-    .sitelink a { color: var(--accent); font-size: 16px; text-decoration: none; }
-    .sitelink a:hover { text-decoration: underline; }
-    .sitelink p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .res-snip { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    .res-actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
 
-    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
-    .img-card { background: var(--surface); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--text); }
-    .img-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
-    .img-card div { font-size: 12px; padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Modals */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
+    .reader-box {
+      flex: 1; display: flex; flex-direction: column; padding: 14px 18px; gap: 10px;
     }
+    .reader-frame {
+      flex: 1; min-height: 65vh; width: 100%; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+    }
+    .reader-note {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13px; color: var(--muted);
+    }
+
+    /* Drawers / Modals */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
     .modal-bg.open { display: flex; }
-    .modal-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 500px;
-      padding: 20px;
-      color: var(--text);
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .close-btn { background: var(--surface); color: var(--text); border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .field input, .field select {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 10px;
-      outline: none;
-      font-size: 14px;
-    }
+    .modal-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 520px; max-height: 85vh; overflow: auto; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: var(--surface); color: var(--text); border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; }
+    .list-row { background: var(--surface); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
     .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .theme-card {
-      background: var(--surface);
-      border: 2px solid transparent;
-      border-radius: 8px;
-      padding: 10px;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 13px;
-    }
+    .theme-card { background: var(--surface); border: 2px solid transparent; border-radius: 8px; padding: 10px; color: var(--text); cursor: pointer; }
     .theme-card.active { border-color: var(--accent); }
-    #gameCanvas { width: 100%; height: 180px; background: #141517; border: 1px solid var(--border); border-radius: 10px; display: block; margin-bottom: 10px; }
-    .game-info { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
-    .toast {
-      position: fixed;
-      bottom: 60px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1a73e8;
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 20px;
-      font-size: 13px;
-      display: none;
-      z-index: 200;
-    }
-    footer { background: var(--footer); color: var(--muted); font-size: 12px; }
-    .foot-top { padding: 10px 24px; border-bottom: 1px solid var(--surface-hover); }
-    .foot-bottom { padding: 10px 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    #gameCanvas { width: 100%; height: 170px; background: #141517; border: 1px solid var(--border); border-radius: 10px; display: block; margin-bottom: 10px; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1a73e8; color: #fff; padding: 8px 16px; border-radius: 18px; font-size: 13px; display: none; z-index: 200; }
   </style>
 </head>
 <body>
-  <!-- Multi-Tab Bar -->
+  <!-- Tab Bar -->
   <div class="tab-bar" id="tabBar">
     <button class="tab-add" id="addTabBtn" title="New Tab">+</button>
   </div>
 
-  <!-- Top Bar -->
-  <div class="home-top">
-    <div class="top-left">
-      <button class="top-btn" id="privateToggleBtn">🕵️ <span data-i18n="privateMode">Private</span></button>
-      <button class="top-btn" id="openGameTop">🎮 <span data-i18n="offlineGame">Offline Game</span></button>
-    </div>
-    <div class="top-right">
-      <button class="top-btn" id="openSettingsTop">⚙️ <span data-i18n="settings">Settings</span></button>
-      <button class="avatar-btn" id="profileBtn" title="JK Profile">J</button>
+  <!-- Chrome-like Navigation & Address Bar -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="backBtn" title="Back">←</button>
+    <button class="nav-btn" id="fwdBtn" title="Forward">→</button>
+    <button class="nav-btn" id="reloadBtn" title="Reload">↻</button>
+    <button class="nav-btn" id="homeBtn" title="Home">🏠</button>
+
+    <form class="omni-box" id="omniForm">
+      <span id="lockIcon">🔒</span>
+      <input type="text" id="omniInput" placeholder="Search JK Search or enter URL..." autocomplete="off" />
+      <button class="omni-go" type="submit">Go</button>
+    </form>
+
+    <button class="nav-btn" id="privBtn">🕵️ <span data-i18n="private">Private</span></button>
+    <button class="nav-btn" id="dlBtn">⬇ <span data-i18n="downloads">Downloads</span></button>
+    <button class="nav-btn" id="bmBtn">★ <span data-i18n="bookmarks">Bookmarks</span></button>
+    <button class="nav-btn" id="histBtn">🕒 <span data-i18n="history">History</span></button>
+    <button class="nav-btn" id="gameBtn">🎮</button>
+    <button class="nav-btn" id="setBtn">⚙️</button>
+    <button class="avatar-btn" id="profBtn" title="JK Profile">J</button>
+  </div>
+
+  <!-- Browser Workspace (100% Inside JK Browser) -->
+  <div class="workspace" id="workspace"></div>
+
+  <!-- Downloads Modal -->
+  <div class="modal-bg" id="dlModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3>⬇ Downloads</h3><button class="close-btn" data-close="dlModal">✕</button></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="mini-btn" id="dlOfflineHtml">Download JK_Browser_Offline.html</button>
+        <button class="mini-btn" id="dlBookmarksJson">Download Bookmarks (.json)</button>
+      </div>
+      <div id="dlList"></div>
     </div>
   </div>
 
-  <!-- Dynamic Content -->
-  <div id="viewRoot" style="display:flex;flex-direction:column;flex:1;"></div>
-
-  <footer>
-    <div class="foot-top" data-i18n="country">India</div>
-    <div class="foot-bottom">
-      <span data-i18n="brandFoot">JK Company • Made in India</span>
-      <span data-i18n="privacyFoot">Zero Redirect • Pure JK Search</span>
-    </div>
-  </footer>
-
-  <!-- Full Settings & Customize Modal -->
-  <div class="modal-bg" id="settingsModal">
+  <!-- Bookmarks Modal -->
+  <div class="modal-bg" id="bmModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>⚙️ <span data-i18n="settings">Settings & Customize</span></h3>
-        <button class="close-btn" id="closeSettingsBtn">✕</button>
+      <div class="modal-head"><h3>★ Bookmarks</h3><button class="close-btn" data-close="bmModal">✕</button></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button class="mini-btn" id="bookmarkCurrentBtn">+ Bookmark Current Page</button>
       </div>
+      <div id="bmList"></div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-bg" id="histModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3>🕒 History</h3><button class="close-btn" data-close="histModal">✕</button></div>
+      <div style="margin-bottom:10px;"><button class="mini-btn" id="clearHistBtn">Clear History</button></div>
+      <div id="histList"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-bg" id="setModal">
+    <div class="modal-box">
+      <div class="modal-head"><h3>⚙️ JK Browser Settings</h3><button class="close-btn" data-close="setModal">✕</button></div>
       <div class="field">
         <label>Language</label>
         <select id="langSelect">
@@ -439,7 +237,7 @@
         </select>
       </div>
       <div class="field">
-        <label>Theme / Wallpaper Style</label>
+        <label>Theme</label>
         <div class="theme-grid">
           <button class="theme-card" data-theme="">Dark Classic</button>
           <button class="theme-card" data-theme="theme-amoled">AMOLED Black</button>
@@ -447,62 +245,28 @@
           <button class="theme-card" data-theme="theme-green">Emerald Night</button>
         </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="top-btn" id="clearHistoryBtn">🗑️ Clear Local History</button>
-        <button class="top-btn" id="resetPrefsBtn">↺ Reset All</button>
-      </div>
+      <button class="mini-btn" id="shareCurrentBtn">🔗 Share Current URL</button>
     </div>
   </div>
 
   <!-- Profile Modal -->
-  <div class="modal-bg" id="profileModal">
+  <div class="modal-bg" id="profModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>👤 JK Profile</h3>
-        <button class="close-btn" id="closeProfileBtn">✕</button>
-      </div>
-      <div class="field">
-        <label>Display Name</label>
-        <input type="text" id="profileNameInput" placeholder="Janu Joshi" />
-      </div>
-      <div class="field">
-        <label>Avatar Letter</label>
-        <input type="text" id="profileCharInput" maxlength="2" placeholder="J" />
-      </div>
-      <button class="top-btn" id="saveProfileBtn">💾 Save Profile</button>
+      <div class="modal-head"><h3>👤 JK Profile</h3><button class="close-btn" data-close="profModal">✕</button></div>
+      <div class="field"><label>Name</label><input id="profName" placeholder="Janu Joshi" /></div>
+      <div class="field"><label>Avatar Initial</label><input id="profChar" maxlength="2" placeholder="J" /></div>
+      <button class="mini-btn" id="saveProfBtn">Save Profile</button>
     </div>
   </div>
 
   <!-- Offline Game Modal -->
   <div class="modal-bg" id="gameModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>🎮 JK Offline Runner</h3>
-        <button class="close-btn" id="closeGameBtn">✕</button>
-      </div>
-      <canvas id="gameCanvas" width="460" height="180"></canvas>
-      <div class="game-info">
+      <div class="modal-head"><h3>🎮 JK Offline Runner</h3><button class="close-btn" data-close="gameModal">✕</button></div>
+      <canvas id="gameCanvas" width="460" height="170"></canvas>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
         <span id="gameScore">Score: 0 | Best: 0</span>
-        <div>
-          <button class="top-btn" id="jumpBtn">Jump</button>
-          <button class="top-btn" id="restartGameBtn">Restart</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick Share Modal -->
-  <div class="modal-bg" id="quickShareModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>⚡ Quick Share</h3>
-        <button class="close-btn" id="closeQuickShareBtn">✕</button>
-      </div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;" id="qsUrlText"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="top-btn" id="qsCopyBtn">📋 Copy Link</button>
-        <a class="top-btn" id="qsWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="top-btn" id="qsTelegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <div><button class="mini-btn" id="jumpBtn">Jump</button> <button class="mini-btn" id="restartBtn">Restart</button></div>
       </div>
     </div>
   </div>
@@ -510,475 +274,299 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const viewRoot = document.getElementById("viewRoot");
-    const toastEl = document.getElementById("toast");
+    const workspace = document.getElementById("workspace");
+    const omniInput = document.getElementById("omniInput");
     const langSelect = document.getElementById("langSelect");
-    const profileBtn = document.getElementById("profileBtn");
-    const privateToggleBtn = document.getElementById("privateToggleBtn");
+    const toastEl = document.getElementById("toast");
 
     let isPrivate = false;
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.style.display = "block";
-      setTimeout(() => { toastEl.style.display = "none"; }, 2200);
-    }
-
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const logoHTML = () => `<span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>`;
-    const searchSVG = () => `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;
 
-    const I18N = {
-      en: {
-        placeholder: "Search inside JK Search...",
-        searchBtn: "JK Search",
-        privateMode: "Private",
-        offlineGame: "Offline Game",
-        settings: "Settings",
-        download: "Download",
-        share: "Share",
-        quickShare: "Quick Share",
-        multiTab: "New Tab",
-        country: "India",
-        brandFoot: "JK Company • Made in India",
-        privacyFoot: "Zero Redirect • Pure JK Search"
-      },
-      hi: {
-        placeholder: "JK Search के अंदर खोजें...",
-        searchBtn: "JK खोज",
-        privateMode: "प्राइवेट",
-        offlineGame: "ऑफलाइन गेम",
-        settings: "सेटिंग्स",
-        download: "डाउनलोड",
-        share: "शेयर",
-        quickShare: "क्विक शेयर",
-        multiTab: "नया टैब",
-        country: "भारत",
-        brandFoot: "JK Company • भारत में निर्मित",
-        privacyFoot: "बिना रीडायरेक्ट • सिर्फ JK Search"
-      },
-      cg: {
-        placeholder: "JK Search म खोजव...",
-        searchBtn: "JK खोजव",
-        privateMode: "प्राइवेट",
-        offlineGame: "ऑफलाइन गेम",
-        settings: "सेटिंग",
-        download: "डाउनलोड",
-        share: "भेजव",
-        quickShare: "तुरंत भेजव",
-        multiTab: "नवा टैब",
-        country: "भारत • छत्तीसगढ़",
-        brandFoot: "JK Company • मेड इन इंडिया",
-        privacyFoot: "अपन सर्च • बिना रीडायरेक्ट"
-      }
-    };
-
-    const t = k => I18N[langSelect.value || "en"]?.[k] || I18N.en[k] || k;
-    function applyLang(lang) {
-      langSelect.value = lang;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        if (I18N[lang]?.[el.dataset.i18n]) el.textContent = I18N[lang][el.dataset.i18n];
-      });
-      const inp = document.getElementById("queryInput");
-      if (inp) inp.placeholder = t("placeholder");
-      if (!isPrivate) localStorage.setItem("jk_lang", lang);
+    function toast(msg) {
+      toastEl.textContent = msg; toastEl.style.display = "block";
+      clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.style.display = "none", 2000);
     }
 
-    // ---------- PRIVATE MODE ----------
-    privateToggleBtn.addEventListener("click", () => {
+    // Close modals
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("open")));
+
+    // i18n
+    const I18N = {
+      en: { private: "Private", downloads: "Downloads", bookmarks: "Bookmarks", history: "History", ph: "Search JK Search or type URL..." },
+      hi: { private: "प्राइवेट", downloads: "डाउनलोड", bookmarks: "बुकमार्क", history: "हिस्ट्री", ph: "JK Search में खोजें या URL लिखें..." },
+      cg: { private: "प्राइवेट", downloads: "डाउनलोड", bookmarks: "बुकमार्क", history: "हिस्ट्री", ph: "JK Search म खोजव या URL लिखव..." }
+    };
+    function applyLang(l) {
+      langSelect.value = l;
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (I18N[l]?.[el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n]; });
+      omniInput.placeholder = I18N[l]?.ph || I18N.en.ph;
+      const hi = document.getElementById("homeInput"); if (hi) hi.placeholder = omniInput.placeholder;
+      if (!isPrivate) localStorage.setItem("jkb_lang", l);
+    }
+
+    // Storage helpers (disabled in Private mode)
+    const getArr = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+    const setArr = (k, v) => { if (!isPrivate) localStorage.setItem(k, JSON.stringify(v)); };
+
+    // Private mode
+    const privBtn = document.getElementById("privBtn");
+    privBtn.addEventListener("click", () => {
       isPrivate = !isPrivate;
       document.body.classList.toggle("private-mode", isPrivate);
-      privateToggleBtn.classList.toggle("active-private", isPrivate);
-      showToast(isPrivate ? "Private Mode ON (No history saved)" : "Private Mode OFF");
+      privBtn.classList.toggle("active-priv", isPrivate);
+      document.getElementById("lockIcon").textContent = isPrivate ? "🕵️" : "🔒";
+      toast(isPrivate ? "Private Mode ON (No history/storage)" : "Private Mode OFF");
     });
 
-    // ---------- PROFILE ----------
-    function loadProfile() {
-      const ch = localStorage.getItem("jk_profile_char") || "J";
-      const nm = localStorage.getItem("jk_profile_name") || "Janu Joshi";
-      profileBtn.textContent = ch.slice(0, 2).toUpperCase();
-      document.getElementById("profileNameInput").value = nm;
-      document.getElementById("profileCharInput").value = ch;
+    // Profile
+    const profBtn = document.getElementById("profBtn");
+    function loadProf() {
+      const n = localStorage.getItem("jkb_pname") || "Janu Joshi";
+      const c = (localStorage.getItem("jkb_pchar") || "J").slice(0, 2).toUpperCase();
+      profBtn.textContent = c;
+      document.getElementById("profName").value = n;
+      document.getElementById("profChar").value = c;
     }
-    const profileModal = document.getElementById("profileModal");
-    profileBtn.addEventListener("click", () => profileModal.classList.add("open"));
-    document.getElementById("closeProfileBtn").addEventListener("click", () => profileModal.classList.remove("open"));
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      const nm = document.getElementById("profileNameInput").value.trim() || "JK User";
-      const ch = (document.getElementById("profileCharInput").value.trim() || nm[0] || "J").slice(0, 2).toUpperCase();
-      localStorage.setItem("jk_profile_name", nm);
-      localStorage.setItem("jk_profile_char", ch);
-      profileBtn.textContent = ch;
-      profileModal.classList.remove("open");
-      showToast("Profile saved");
+    profBtn.addEventListener("click", () => document.getElementById("profModal").classList.add("open"));
+    document.getElementById("saveProfBtn").addEventListener("click", () => {
+      const n = document.getElementById("profName").value.trim() || "JK User";
+      const c = (document.getElementById("profChar").value.trim() || n[0] || "J").slice(0, 2).toUpperCase();
+      localStorage.setItem("jkb_pname", n); localStorage.setItem("jkb_pchar", c);
+      profBtn.textContent = c; document.getElementById("profModal").classList.remove("open"); toast("Profile saved");
     });
-    loadProfile();
+    loadProf();
 
-    // ---------- OFFICIAL SITE INDEX ----------
-    const SITE_INDEX = [
-      {
-        keys: ["youtube", "yt", "you tube", "youtbe", "utube"],
-        name: "YouTube",
-        url: "https://www.youtube.com/",
-        title: "YouTube",
-        snippet: "Watch videos, Shorts, Music and live streams on official YouTube.",
-        sitelinks: [
-          { t: "YouTube Music", d: "Stream songs & playlists.", u: "https://music.youtube.com/" },
-          { t: "YouTube Shorts", d: "Watch short videos.", u: "https://www.youtube.com/shorts" },
-          { t: "YouTube Studio", d: "Manage your channel.", u: "https://studio.youtube.com/" }
-        ]
-      },
-      {
-        keys: ["jk stream", "jkstream", "jk"],
-        name: "JK Stream",
-        url: "https://janu-joshi-cg-jk-stream.static.hf.space/",
-        title: "JK Stream — Video & Music Streaming",
-        snippet: "JK Company ka free, fast video and music streaming platform.",
-        sitelinks: []
-      },
-      {
-        keys: ["instagram", "insta", "ig"],
-        name: "Instagram",
-        url: "https://www.instagram.com/",
-        title: "Instagram",
-        snippet: "Share photos, Reels, and stories with friends.",
-        sitelinks: []
-      },
-      {
-        keys: ["whatsapp", "wa"],
-        name: "WhatsApp",
-        url: "https://web.whatsapp.com/",
-        title: "WhatsApp Web",
-        snippet: "Send and receive WhatsApp messages directly in your browser.",
-        sitelinks: []
-      },
-      {
-        keys: ["facebook", "fb"],
-        name: "Facebook",
-        url: "https://www.facebook.com/",
-        title: "Facebook",
-        snippet: "Connect with friends, family, and communities.",
-        sitelinks: []
-      },
-      {
-        keys: ["github", "git hub"],
-        name: "GitHub",
-        url: "https://github.com/",
-        title: "GitHub",
-        snippet: "Build, share, and ship software together.",
-        sitelinks: []
-      }
-    ];
-
-    function getSiteMatches(q) {
-      const low = q.toLowerCase().trim();
-      return SITE_INDEX.filter(s => s.keys.some(k => low === k || low.includes(k) || (k.length > 2 && k.includes(low))));
-    }
-
-    // ---------- MULTI-TAB ----------
-    let tabs = [{ id: 1, title: "JK Search", query: "", mode: "home", tab: "all" }];
-    let activeTabId = 1, tabCounter = 2;
-    const getActiveTab = () => tabs.find(x => x.id === activeTabId) || tabs[0];
-
-    function renderTabs() {
-      const bar = document.getElementById("tabBar");
-      const addBtn = document.getElementById("addTabBtn");
-      bar.querySelectorAll(".tab-item").forEach(el => el.remove());
-      tabs.forEach(tb => {
-        const el = document.createElement("div");
-        el.className = "tab-item" + (tb.id === activeTabId ? " active" : "");
-        el.innerHTML = `<span>${esc(tb.title)}</span>${tabs.length > 1 ? '<span class="tab-close">×</span>' : ""}`;
-        el.addEventListener("click", e => {
-          if (e.target.classList.contains("tab-close")) {
-            tabs = tabs.filter(x => x.id !== tb.id);
-            if (activeTabId === tb.id) activeTabId = tabs[0].id;
-            renderCurrentTab();
-            return;
-          }
-          activeTabId = tb.id;
-          renderCurrentTab();
-        });
-        bar.insertBefore(el, addBtn);
-      });
-    }
-    function addNewTab() {
-      const id = tabCounter++;
-      tabs.push({ id, title: "New Tab", query: "", mode: "home", tab: "all" });
-      activeTabId = id;
-      renderCurrentTab();
-    }
-    document.getElementById("addTabBtn").addEventListener("click", addNewTab);
-
-    function renderCurrentTab() {
-      renderTabs();
-      const cur = getActiveTab();
-      if (cur.mode === "results" && cur.query) runSearch(cur.query, cur.tab, true);
-      else renderHome();
-    }
-
-    // ---------- HOME ----------
-    function renderHome() {
-      const cur = getActiveTab();
-      cur.mode = "home";
-      cur.title = "JK Search";
-      renderTabs();
-
-      viewRoot.innerHTML = `
-        <main class="home">
-          <div class="g-logo">${logoHTML()}</div>
-          <div class="private-badge">🕵️ Private Mode Active — Nothing Saved</div>
-          <form class="search-bar" id="homeForm">
-            ${searchSVG()}
-            <input type="text" id="queryInput" value="${esc(cur.query)}" placeholder="${esc(t("placeholder"))}" autocomplete="off" autofocus required />
-          </form>
-          <div class="home-btns">
-            <button class="g-btn" id="btnSearch">${esc(t("searchBtn"))}</button>
-            <button class="g-btn" id="btnPrivateHome">🕵️ ${esc(t("privateMode"))}</button>
-          </div>
-          <div class="shortcuts">
-            <a class="shortcut" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">Y</div><span>YouTube</span></a>
-            <a class="shortcut" href="https://janu-joshi-cg-jk-stream.static.hf.space/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">J</div><span>JK Stream</span></a>
-            <a class="shortcut" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">W</div><span>WhatsApp</span></a>
-            <a class="shortcut" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">I</div><span>Instagram</span></a>
-            <a class="shortcut" href="https://github.com/" target="_blank" rel="noopener noreferrer"><div class="sc-circle">G</div><span>GitHub</span></a>
-            <button class="shortcut" id="scGameBtn"><div class="sc-circle">🎮</div><span>Game</span></button>
-          </div>
-          <div class="tool-strip">
-            <button class="top-btn" id="downloadBtn">⬇ ${esc(t("download"))}</button>
-            <button class="top-btn" id="shareBtn">🔗 ${esc(t("share"))}</button>
-            <button class="top-btn" id="quickShareBtn">⚡ ${esc(t("quickShare"))}</button>
-            <button class="top-btn" id="newTabShortcut">➕ ${esc(t("multiTab"))}</button>
-          </div>
-        </main>
-      `;
-
-      const go = () => {
-        const raw = document.getElementById("queryInput").value.trim();
-        if (!raw) return;
-        runSearch(raw, "all", false);
-      };
-      document.getElementById("homeForm").addEventListener("submit", e => { e.preventDefault(); go(); });
-      document.getElementById("btnSearch").addEventListener("click", go);
-      document.getElementById("btnPrivateHome").addEventListener("click", () => privateToggleBtn.click());
-      document.getElementById("scGameBtn").addEventListener("click", openGame);
-      document.getElementById("downloadBtn").addEventListener("click", doDownload);
-      document.getElementById("shareBtn").addEventListener("click", doShare);
-      document.getElementById("quickShareBtn").addEventListener("click", openQuickShare);
-      document.getElementById("newTabShortcut").addEventListener("click", addNewTab);
-    }
-
-    // ---------- SEARCH (100% INSIDE JK SEARCH, NO REDIRECT) ----------
-    async function fetchKnowledge(q) {
-      const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=8`);
-      if (!r.ok) return [];
-      const d = await r.json();
-      return (d?.query?.search || []).map(x => ({
-        name: "JK Web Index",
-        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`,
-        title: x.title,
-        snippet: x.snippet.replace(/<[^>]+>/g, "")
-      }));
-    }
-
-    async function fetchCode(q) {
-      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=6`);
-      if (!r.ok) return [];
-      const d = await r.json();
-      return (d?.items || []).map(x => ({
-        name: `JK Code • ${x.language || "Project"}`,
-        url: x.html_url,
-        title: x.full_name,
-        snippet: x.description || "Open-source project."
-      }));
-    }
-
-    async function fetchImages(q) {
-      const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=18&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&format=json&origin=*`);
-      if (!r.ok) return [];
-      const d = await r.json();
-      return Object.values(d?.query?.pages || {})
-        .filter(p => p.imageinfo?.[0]?.mime?.startsWith("image/"))
-        .map(p => ({
-          title: p.title.replace(/^File:/, ""),
-          image: p.imageinfo[0].thumburl || p.imageinfo[0].url,
-          url: p.imageinfo[0].url
-        }));
-    }
-
-    function renderResultCard(it) {
-      const letter = (it.name || "J")[0].toUpperCase();
-      const sl = it.sitelinks?.length
-        ? `<div class="sitelinks">${it.sitelinks.map(s => `<div class="sitelink"><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a><p>${esc(s.d)}</p></div>`).join("")}</div>`
-        : "";
-      return `
-        <div class="result-item">
-          <div class="res-site-row">
-            <div class="favicon">${esc(letter)}</div>
-            <div>
-              <div class="res-site-name">${esc(it.name)}</div>
-              <div class="res-url">${esc(it.url)}</div>
-            </div>
-          </div>
-          <a class="res-title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
-          <div class="res-snippet">${esc(it.snippet)}</div>
-          ${sl}
-        </div>
-      `;
-    }
-
-    async function runSearch(q, section = "all", keepTab = false) {
-      const cur = getActiveTab();
-      cur.query = q;
-      cur.mode = "results";
-      cur.tab = section;
-      if (!keepTab) cur.title = q.length > 14 ? q.slice(0, 14) + "…" : q;
-      if (!isPrivate) {
-        try {
-          const hist = JSON.parse(localStorage.getItem("jk_hist") || "[]");
-          if (!hist.includes(q)) { hist.unshift(q); localStorage.setItem("jk_hist", JSON.stringify(hist.slice(0, 30))); }
-        } catch {}
-      }
-      renderTabs();
-
-      viewRoot.innerHTML = `
-        <header class="results-header">
-          <div class="rh-top">
-            <div class="rh-logo" id="rhLogo">${logoHTML()}</div>
-            <form class="rh-form" id="rhForm">
-              <input type="text" id="rhInput" value="${esc(q)}" autocomplete="off" required />
-              <button type="submit">${searchSVG()}</button>
-            </form>
-          </div>
-          <div class="rh-tabs">
-            <button class="rh-tab ${section === "all" ? "active" : ""}" data-tab="all">All</button>
-            <button class="rh-tab ${section === "images" ? "active" : ""}" data-tab="images">Images</button>
-            <button class="rh-tab ${section === "code" ? "active" : ""}" data-tab="code">Code & Apps</button>
-          </div>
-        </header>
-        <main class="results-body" id="resBody">
-          <div class="stats">Searching inside JK Search...</div>
-        </main>
-      `;
-
-      document.getElementById("rhLogo").addEventListener("click", renderHome);
-      document.getElementById("rhForm").addEventListener("submit", e => {
-        e.preventDefault();
-        const nq = document.getElementById("rhInput").value.trim();
-        if (nq) runSearch(nq, cur.tab, false);
-      });
-      document.querySelectorAll(".rh-tab").forEach(btn => btn.addEventListener("click", () => runSearch(cur.query, btn.dataset.tab, true)));
-
-      const resBody = document.getElementById("resBody");
-      const t0 = performance.now();
-
-      if (section === "images") {
-        const imgs = await fetchImages(q).catch(() => []);
-        const sec = ((performance.now() - t0) / 1000).toFixed(2);
-        resBody.innerHTML = `<div class="stats">About ${imgs.length} images (${sec}s)</div><div class="img-grid">${
-          imgs.map(im => `<a class="img-card" href="${esc(im.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(im.image)}" loading="lazy" alt="${esc(im.title)}"/><div>${esc(im.title)}</div></a>`).join("") || `<div class="res-snippet">No images found.</div>`
-        }</div>`;
-        return;
-      }
-
-      if (section === "code") {
-        const code = await fetchCode(q).catch(() => []);
-        const sec = ((performance.now() - t0) / 1000).toFixed(2);
-        resBody.innerHTML = `<div class="stats">About ${code.length} code results (${sec}s)</div>${code.map(renderResultCard).join("") || `<div class="res-snippet">No code results found.</div>`}`;
-        return;
-      }
-
-      const topSites = getSiteMatches(q);
-      const [wiki, code] = await Promise.all([fetchKnowledge(q).catch(() => []), fetchCode(q).catch(() => [])]);
-      const all = [...topSites, ...wiki, ...code.slice(0, 3)];
-      const sec = ((performance.now() - t0) / 1000).toFixed(2);
-      resBody.innerHTML = `<div class="stats">About ${all.length} JK Search results (${sec}s)</div>${all.length ? all.map(renderResultCard).join("") : `<div class="res-snippet">No results found for "${esc(q)}".</div>`}`;
-    }
-
-    // ---------- SETTINGS & THEME ----------
+    // Theme
     function applyTheme(th) {
       document.body.classList.remove("theme-amoled", "theme-blue", "theme-green");
       if (th) document.body.classList.add(th);
       document.querySelectorAll(".theme-card").forEach(c => c.classList.toggle("active", c.dataset.theme === (th || "")));
-      if (!isPrivate) localStorage.setItem("jk_theme", th || "");
+      if (!isPrivate) localStorage.setItem("jkb_theme", th || "");
     }
-    const settingsModal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsTop").addEventListener("click", () => settingsModal.classList.add("open"));
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
-    document.querySelectorAll(".theme-card").forEach(c => c.addEventListener("click", () => { applyTheme(c.dataset.theme); showToast("Theme updated"); }));
+    document.getElementById("setBtn").addEventListener("click", () => document.getElementById("setModal").classList.add("open"));
+    document.querySelectorAll(".theme-card").forEach(c => c.addEventListener("click", () => { applyTheme(c.dataset.theme); toast("Theme updated"); }));
     langSelect.addEventListener("change", () => applyLang(langSelect.value));
-    document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem("jk_hist"); showToast("Local history cleared"); });
-    document.getElementById("resetPrefsBtn").addEventListener("click", () => { applyTheme(""); applyLang("en"); localStorage.removeItem("jk_hist"); showToast("Settings reset"); });
 
-    // ---------- DOWNLOAD & SHARE ----------
-    function doDownload() {
+    // Official index
+    const OFFICIAL = [
+      { keys: ["youtube", "yt"], name: "YouTube", url: "https://www.youtube.com/", snippet: "Official YouTube video & music platform." },
+      { keys: ["jk stream", "jkstream"], name: "JK Stream", url: "https://janu-joshi-cg-jk-stream.static.hf.space/", snippet: "JK Company free streaming portal." },
+      { keys: ["instagram", "insta"], name: "Instagram", url: "https://www.instagram.com/", snippet: "Photos, Reels and stories." },
+      { keys: ["whatsapp"], name: "WhatsApp", url: "https://web.whatsapp.com/", snippet: "WhatsApp Web messaging." },
+      { keys: ["github"], name: "GitHub", url: "https://github.com/", snippet: "Code repositories & projects." }
+    ];
+    function toUrl(raw) {
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (/^www\./i.test(raw)) return "https://" + raw;
+      if (!raw.includes(" ") && /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(raw)) return "https://" + raw;
+      return null;
+    }
+
+    // Multi-Tab + Navigation Stack
+    let tabs = [{ id: 1, title: "JK Search", stack: [{ type: "home", value: "" }], idx: 0 }];
+    let activeId = 1, nextId = 2;
+    const curTab = () => tabs.find(t => t.id === activeId) || tabs[0];
+
+    function renderTabs() {
+      const bar = document.getElementById("tabBar");
+      const addBtn = document.getElementById("addTabBtn");
+      bar.querySelectorAll(".tab-item").forEach(e => e.remove());
+      tabs.forEach(tb => {
+        const el = document.createElement("div");
+        el.className = "tab-item" + (tb.id === activeId ? " active" : "");
+        el.innerHTML = `<span>${esc(tb.title)}</span>${tabs.length > 1 ? '<span class="tab-close">×</span>' : ""}`;
+        el.addEventListener("click", e => {
+          if (e.target.classList.contains("tab-close")) {
+            tabs = tabs.filter(x => x.id !== tb.id);
+            if (activeId === tb.id) activeId = tabs[0].id;
+            renderWorkspace(); return;
+          }
+          activeId = tb.id; renderWorkspace();
+        });
+        bar.insertBefore(el, addBtn);
+      });
+    }
+
+    function pushState(type, value, title) {
+      const tb = curTab();
+      tb.stack = tb.stack.slice(0, tb.idx + 1);
+      tb.stack.push({ type, value });
+      tb.idx = tb.stack.length - 1;
+      tb.title = (title || value || "JK Search").slice(0, 18);
+      if (!isPrivate && value) {
+        const h = getArr("jkb_hist");
+        h.unshift({ title: tb.title, url: value, time: new Date().toLocaleTimeString() });
+        setArr("jkb_hist", h.slice(0, 40));
+      }
+      renderWorkspace();
+    }
+
+    document.getElementById("addTabBtn").addEventListener("click", () => {
+      const id = nextId++;
+      tabs.push({ id, title: "JK Search", stack: [{ type: "home", value: "" }], idx: 0 });
+      activeId = id; renderWorkspace();
+    });
+    document.getElementById("backBtn").addEventListener("click", () => { const tb = curTab(); if (tb.idx > 0) { tb.idx--; renderWorkspace(); } });
+    document.getElementById("fwdBtn").addEventListener("click", () => { const tb = curTab(); if (tb.idx < tb.stack.length - 1) { tb.idx++; renderWorkspace(); } });
+    document.getElementById("reloadBtn").addEventListener("click", renderWorkspace);
+    document.getElementById("homeBtn").addEventListener("click", () => pushState("home", "", "JK Search"));
+
+    function handleInput(raw) {
+      const q = raw.trim(); if (!q) return;
+      const u = toUrl(q);
+      if (u) pushState("viewer", u, u.replace(/^https?:\/\//, ""));
+      else pushState("search", q, q);
+    }
+    document.getElementById("omniForm").addEventListener("submit", e => { e.preventDefault(); handleInput(omniInput.value); });
+
+    async function renderWorkspace() {
+      renderTabs();
+      const tb = curTab();
+      const state = tb.stack[tb.idx] || { type: "home", value: "" };
+      omniInput.value = state.type === "home" ? "" : state.value;
+
+      if (state.type === "home") {
+        workspace.innerHTML = `
+          <main class="home">
+            <div class="g-logo">${logoHTML()}</div>
+            <div class="priv-banner">🕵️ Private Mode Active — Zero History</div>
+            <form class="home-search" id="homeForm">
+              <input id="homeInput" placeholder="${esc(omniInput.placeholder)}" autocomplete="off" autofocus required />
+              <button class="omni-go" type="submit">Search</button>
+            </form>
+            <div class="home-btns">
+              <button class="g-btn" id="hSearchBtn">JK Search</button>
+              <button class="g-btn" id="hGameBtn">🎮 Offline Game</button>
+            </div>
+            <div class="shortcuts">
+              <button class="sc" data-go="https://www.youtube.com/"><div class="sc-dot">Y</div><span>YouTube</span></button>
+              <button class="sc" data-go="https://janu-joshi-cg-jk-stream.static.hf.space/"><div class="sc-dot">J</div><span>JK Stream</span></button>
+              <button class="sc" data-go="https://web.whatsapp.com/"><div class="sc-dot">W</div><span>WhatsApp</span></button>
+              <button class="sc" data-go="https://github.com/"><div class="sc-dot">G</div><span>GitHub</span></button>
+            </div>
+          </main>`;
+        document.getElementById("homeForm").addEventListener("submit", e => { e.preventDefault(); handleInput(document.getElementById("homeInput").value); });
+        document.getElementById("hSearchBtn").addEventListener("click", () => handleInput(document.getElementById("homeInput").value));
+        document.getElementById("hGameBtn").addEventListener("click", openGame);
+        document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => pushState("viewer", b.dataset.go, b.innerText)));
+        return;
+      }
+
+      if (state.type === "viewer") {
+        workspace.innerHTML = `
+          <div class="reader-box">
+            <div class="reader-note">
+              <b>JK Browser View:</b> <span>${esc(state.value)}</span>
+              <button class="mini-btn" style="margin-left:8px" onclick="navigator.clipboard?.writeText('${esc(state.value)}')">Copy URL</button>
+            </div>
+            <iframe class="reader-frame" src="${esc(state.value)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+          </div>`;
+        return;
+      }
+
+      // Pure JK Search results inside browser
+      const q = state.value;
+      workspace.innerHTML = `<div class="res-wrap"><div class="stats">Searching inside JK Search for "${esc(q)}"...</div></div>`;
+      const low = q.toLowerCase();
+      const top = OFFICIAL.filter(s => s.keys.some(k => low.includes(k)));
+      let wiki = [];
+      try {
+        const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=7`);
+        const d = await r.json();
+        wiki = (d?.query?.search || []).map(x => ({
+          name: "JK Web Index",
+          url: `https://en.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`,
+          snippet: x.snippet.replace(/<[^>]+>/g, "")
+        }));
+      } catch {}
+      const list = [...top, ...wiki];
+      workspace.innerHTML = `
+        <div class="res-wrap">
+          <div class="stats">${list.length} JK Search results for "${esc(q)}" (Inside JK Browser)</div>
+          ${list.map(it => `
+            <div class="res-card">
+              <div class="res-site">${esc(it.name)} • ${esc(it.url)}</div>
+              <div class="res-title" data-open="${esc(it.url)}">${esc(it.name === "JK Web Index" ? it.snippet.slice(0, 55) + "..." : it.name)}</div>
+              <div class="res-snip">${esc(it.snippet)}</div>
+              <div class="res-actions">
+                <button class="mini-btn" data-open="${esc(it.url)}">Open in JK Browser</button>
+                <button class="mini-btn" onclick="navigator.clipboard?.writeText('${esc(it.url)}')">Copy Link</button>
+              </div>
+            </div>`).join("")}
+        </div>`;
+      workspace.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => pushState("viewer", el.dataset.open, el.dataset.open)));
+    }
+
+    // Downloads, Bookmarks, History
+    function recordDownload(name) {
+      const d = getArr("jkb_dl"); d.unshift({ name, time: new Date().toLocaleTimeString() }); setArr("jkb_dl", d.slice(0, 30));
+    }
+    function renderDownloads() {
+      const d = getArr("jkb_dl");
+      document.getElementById("dlList").innerHTML = d.length ? d.map(x => `<div class="list-row"><span>${esc(x.name)}</span><span>${esc(x.time)}</span></div>`).join("") : `<div class="list-row">No downloads yet</div>`;
+    }
+    document.getElementById("dlBtn").addEventListener("click", () => { renderDownloads(); document.getElementById("dlModal").classList.add("open"); });
+    document.getElementById("dlOfflineHtml").addEventListener("click", () => {
       const blob = new Blob([document.documentElement.outerHTML], { type: "text/html" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "JK_Search_Offline.html";
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast("Saved JK_Search_Offline.html");
-    }
-    const shareUrl = () => location.href.startsWith("http") ? location.href : "https://janujoshi2010-dotcom.github.io/jk-search/";
-    async function doShare() {
-      const url = shareUrl();
-      if (navigator.share) { try { await navigator.share({ title: "JK Search", url }); return; } catch {} }
-      try { await navigator.clipboard.writeText(url); showToast("Link copied!"); } catch { showToast(url); }
-    }
-    const qsModal = document.getElementById("quickShareModal");
-    function openQuickShare() {
-      const url = shareUrl();
-      document.getElementById("qsUrlText").textContent = url;
-      document.getElementById("qsWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent("JK Search: " + url);
-      document.getElementById("qsTelegram").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("JK Search");
-      qsModal.classList.add("open");
-    }
-    document.getElementById("closeQuickShareBtn").addEventListener("click", () => qsModal.classList.remove("open"));
-    document.getElementById("qsCopyBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(shareUrl()); showToast("Copied!"); } catch { showToast("Copy failed"); }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "JK_Browser_Offline.html"; a.click(); URL.revokeObjectURL(a.href);
+      recordDownload("JK_Browser_Offline.html"); renderDownloads(); toast("Downloaded");
+    });
+    document.getElementById("dlBookmarksJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(getArr("jkb_bm"), null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "jk_bookmarks.json"; a.click(); URL.revokeObjectURL(a.href);
+      recordDownload("jk_bookmarks.json"); renderDownloads(); toast("Bookmarks exported");
     });
 
-    // ---------- OFFLINE GAME ----------
-    const gameModal = document.getElementById("gameModal");
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const scoreEl = document.getElementById("gameScore");
-    let gRunning = false, gRaf = null, score = 0, best = Number(localStorage.getItem("jk_best") || 0);
-    let dino = { x: 40, y: 130, w: 26, h: 28, vy: 0, jump: false };
-    let obs = { x: 460, y: 132, w: 18, h: 26, speed: 4.5 };
-
-    function resetGame() {
-      score = 0; dino = { x: 40, y: 130, w: 26, h: 28, vy: 0, jump: false }; obs = { x: 460, y: 132, w: 18, h: 26, speed: 4.5 };
-      gRunning = true; if (gRaf) cancelAnimationFrame(gRaf); loopGame();
+    function renderBookmarks() {
+      const b = getArr("jkb_bm");
+      document.getElementById("bmList").innerHTML = b.length ? b.map(x => `<div class="list-row"><span>${esc(x.title)}</span><button class="mini-btn" data-bmgo="${esc(x.url)}">Open</button></div>`).join("") : `<div class="list-row">No bookmarks</div>`;
+      document.querySelectorAll("[data-bmgo]").forEach(btn => btn.addEventListener("click", () => { document.getElementById("bmModal").classList.remove("open"); handleInput(btn.dataset.bmgo); }));
     }
-    function doJump() { if (!gRunning) { resetGame(); return; } if (!dino.jump) { dino.vy = -10.5; dino.jump = true; } }
-    function loopGame() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#5f6368"; ctx.fillRect(0, 158, canvas.width, 2);
-      dino.vy += 0.6; dino.y += dino.vy; if (dino.y >= 130) { dino.y = 130; dino.vy = 0; dino.jump = false; }
-      obs.x -= obs.speed;
-      if (obs.x < -20) { obs.x = 460 + Math.random() * 120; score++; obs.speed = Math.min(9.5, 4.5 + score * 0.15); if (score > best) { best = score; localStorage.setItem("jk_best", best); } }
+    document.getElementById("bmBtn").addEventListener("click", () => { renderBookmarks(); document.getElementById("bmModal").classList.add("open"); });
+    document.getElementById("bookmarkCurrentBtn").addEventListener("click", () => {
+      const st = curTab().stack[curTab().idx];
+      if (!st?.value) return toast("Nothing to bookmark");
+      const b = getArr("jkb_bm"); b.unshift({ title: st.value, url: st.value }); setArr("jkb_bm", b.slice(0, 40)); renderBookmarks(); toast("Bookmarked");
+    });
+
+    document.getElementById("histBtn").addEventListener("click", () => {
+      const h = getArr("jkb_hist");
+      document.getElementById("histList").innerHTML = h.length ? h.map(x => `<div class="list-row"><span>${esc(x.title)}</span><span>${esc(x.time)}</span></div>`).join("") : `<div class="list-row">No history</div>`;
+      document.getElementById("histModal").classList.add("open");
+    });
+    document.getElementById("clearHistBtn").addEventListener("click", () => { localStorage.removeItem("jkb_hist"); document.getElementById("histList").innerHTML = `<div class="list-row">Cleared</div>`; });
+    document.getElementById("shareCurrentBtn").addEventListener("click", async () => {
+      const u = curTab().stack[curTab().idx]?.value || location.href;
+      try { await navigator.clipboard.writeText(u); toast("Copied!"); } catch { toast(u); }
+    });
+
+    // Offline Game
+    const canvas = document.getElementById("gameCanvas"), ctx = canvas.getContext("2d");
+    let run = false, raf = null, sc = 0, best = Number(localStorage.getItem("jkb_best") || 0);
+    let dino = { x: 40, y: 122, w: 24, h: 26, vy: 0, j: false }, obs = { x: 460, y: 124, w: 18, h: 24, s: 4.5 };
+    function resetGame() { sc = 0; dino = { x: 40, y: 122, w: 24, h: 26, vy: 0, j: false }; obs = { x: 460, y: 124, w: 18, h: 24, s: 4.5 }; run = true; cancelAnimationFrame(raf); tickGame(); }
+    function jumpGame() { if (!run) return resetGame(); if (!dino.j) { dino.vy = -10.5; dino.j = true; } }
+    function tickGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#5f6368"; ctx.fillRect(0, 148, canvas.width, 2);
+      dino.vy += 0.6; dino.y += dino.vy; if (dino.y >= 122) { dino.y = 122; dino.vy = 0; dino.j = false; }
+      obs.x -= obs.s; if (obs.x < -20) { obs.x = 460 + Math.random() * 120; sc++; obs.s = Math.min(9.5, 4.5 + sc * 0.15); if (sc > best) { best = sc; localStorage.setItem("jkb_best", best); } }
       ctx.fillStyle = "#8ab4f8"; ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
       ctx.fillStyle = "#ea4335"; ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
-      scoreEl.textContent = `Score: ${score} | Best: ${best}`;
-      if (dino.x < obs.x + obs.w && dino.x + dino.w > obs.x && dino.y < obs.y + obs.h && dino.y + dino.h > obs.y) {
-        gRunning = false; ctx.fillStyle = "#fff"; ctx.font = "bold 18px Arial"; ctx.fillText("Game Over! Tap Restart", 120, 90); return;
-      }
-      gRaf = requestAnimationFrame(loopGame);
+      document.getElementById("gameScore").textContent = `Score: ${sc} | Best: ${best}`;
+      if (dino.x < obs.x + obs.w && dino.x + dino.w > obs.x && dino.y < obs.y + obs.h && dino.y + dino.h > obs.y) { run = false; ctx.fillStyle = "#fff"; ctx.font = "bold 18px Arial"; ctx.fillText("Game Over! Tap Restart", 125, 85); return; }
+      raf = requestAnimationFrame(tickGame);
     }
-    function openGame() { gameModal.classList.add("open"); resetGame(); }
-    function closeGame() { gameModal.classList.remove("open"); gRunning = false; if (gRaf) cancelAnimationFrame(gRaf); }
-    document.getElementById("openGameTop").addEventListener("click", openGame);
-    document.getElementById("closeGameBtn").addEventListener("click", closeGame);
-    document.getElementById("jumpBtn").addEventListener("click", doJump);
-    document.getElementById("restartGameBtn").addEventListener("click", resetGame);
-    canvas.addEventListener("click", doJump);
-    window.addEventListener("keydown", e => { if (e.code === "Space" && gameModal.classList.contains("open")) { e.preventDefault(); doJump(); } });
+    function openGame() { document.getElementById("gameModal").classList.add("open"); resetGame(); }
+    document.getElementById("gameBtn").addEventListener("click", openGame);
+    document.getElementById("jumpBtn").addEventListener("click", jumpGame);
+    document.getElementById("restartBtn").addEventListener("click", resetGame);
+    canvas.addEventListener("click", jumpGame);
 
     // Init
-    applyTheme(localStorage.getItem("jk_theme") || "");
-    applyLang(localStorage.getItem("jk_lang") || "en");
-    renderCurrentTab();
+    applyTheme(localStorage.getItem("jkb_theme") || "");
+    applyLang(localStorage.getItem("jkb_lang") || "en");
+    renderWorkspace();
   </script>
 </body>
 </html>
