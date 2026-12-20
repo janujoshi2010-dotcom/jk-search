@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK Search — Your Private Search Engine</title>
+  <title>JK Search — Private Search Engine</title>
   <meta name="referrer" content="no-referrer" />
   <style>
     :root {
@@ -17,177 +17,32 @@
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(7, 11, 20, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-    .topbar {
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--accent);
-      text-decoration: none;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .search-form {
-      flex: 1;
-      min-width: 260px;
-      display: flex;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 5px 6px 5px 18px;
-      gap: 8px;
-    }
-    .search-form input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-size: 15px;
-    }
-    .search-form button {
-      background: var(--accent2);
-      color: #fff;
-      border: none;
-      border-radius: 24px;
-      padding: 9px 22px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .search-form button:hover { background: var(--accent); color: #06101d; }
-    .tabs {
-      max-width: 1050px;
-      margin: 12px auto 0;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tab {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 6px 15px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--accent);
-      color: #06101d;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-    main {
-      flex: 1;
-      max-width: 1050px;
-      width: 100%;
-      margin: 24px auto;
-      padding: 0 20px 40px;
-    }
-    .home-hero {
-      text-align: center;
-      padding: 80px 10px 30px;
-    }
-    .home-hero h1 { font-size: 54px; color: var(--accent); letter-spacing: 1px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,20,0.95); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+    .topbar { max-width: 1050px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo { font-size: 24px; font-weight: 800; color: var(--accent); cursor: pointer; text-decoration: none; }
+    .search-form { flex: 1; min-width: 240px; display: flex; background: var(--panel); border: 1px solid var(--border); border-radius: 30px; padding: 5px 6px 5px 18px; gap: 8px; }
+    .search-form input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 15px; }
+    .search-form button { background: var(--accent2); color: #fff; border: none; border-radius: 24px; padding: 9px 22px; font-weight: 700; cursor: pointer; }
+    .tabs { max-width: 1050px; margin: 12px auto 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 18px; padding: 6px 15px; font-size: 13px; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #06101d; border-color: var(--accent); font-weight: 700; }
+    main { flex: 1; max-width: 1050px; width: 100%; margin: 24px auto; padding: 0 20px 40px; }
+    .home-hero { text-align: center; padding: 80px 10px 30px; }
+    .home-hero h1 { font-size: 54px; color: var(--accent); }
     .home-hero p { color: var(--muted); margin-top: 10px; font-size: 15px; }
-    .quick-pills {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 26px;
-    }
-    .pill {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .pill:hover { border-color: var(--accent); }
-    .status {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .quick-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+    .status { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .card .source { font-size: 12px; color: var(--accent); font-weight: 700; }
     .card .title { font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; }
-    .card .title:hover { text-decoration: underline; }
     .card .snippet { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
-    .card img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #0b111d;
-    }
-    .card .actions {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-sm {
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .btn-sm:hover { border-color: var(--accent); }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 14px 20px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; background: #0b111d; }
+    .actions { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
+    .btn-sm { font-size: 12px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); text-decoration: none; cursor: pointer; }
+    footer { border-top: 1px solid var(--border); padding: 14px 20px; text-align: center; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -231,16 +86,14 @@
     let currentTab = "all";
     let lastQuery = "";
 
-    tabs.forEach(t => {
-      t.addEventListener("click", () => {
-        tabs.forEach(x => x.classList.remove("active"));
-        t.classList.add("active");
-        currentTab = t.dataset.tab;
-        if (lastQuery) runSearch(lastQuery);
-      });
-    });
+    tabs.forEach(t => t.addEventListener("click", () => {
+      tabs.forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      currentTab = t.dataset.tab;
+      if (lastQuery) runSearch(lastQuery);
+    }));
 
-    document.getElementById("homeBtn").addEventListener("click", () => {
+    function renderHome() {
       lastQuery = "";
       input.value = "";
       app.innerHTML = `
@@ -255,98 +108,79 @@
             <button class="pill" data-q="ISRO">ISRO</button>
           </div>
         </div>`;
-      bindPills();
-    });
-
-    function bindPills() {
-      document.querySelectorAll(".pill").forEach(p => {
-        p.addEventListener("click", () => {
-          input.value = p.dataset.q;
-          runSearch(p.dataset.q);
-        });
-      });
+      document.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
+        input.value = p.dataset.q;
+        runSearch(p.dataset.q);
+      }));
     }
-    bindPills();
+    document.getElementById("homeBtn").addEventListener("click", renderHome);
+    renderHome();
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", e => {
       e.preventDefault();
       const q = input.value.trim();
-      if (!q) return;
-      runSearch(q);
+      if (q) runSearch(q);
     });
 
-    function esc(s = "") {
-      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
     async function fetchKnowledge(q) {
-      const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=10`;
-      const res = await fetch(url);
-      if (!res.ok) return [];
-      const data = await res.json();
-      return (data?.query?.search || []).map(item => ({
+      const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=10`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return (d?.query?.search || []).map(x => ({
         source: "JK Knowledge",
-        title: item.title,
-        snippet: item.snippet.replace(/<[^>]+>/g, ""),
-        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g, "_"))}`
+        title: x.title,
+        snippet: x.snippet.replace(/<[^>]+>/g, ""),
+        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`
       }));
     }
 
     async function fetchImages(q) {
-      const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`;
-      const res = await fetch(url);
-      if (!res.ok) return [];
-      const data = await res.json();
-      const pages = Object.values(data?.query?.pages || {});
-      return pages
-        .filter(p => p.imageinfo && p.imageinfo[0]?.mime?.startsWith("image/"))
+      const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return Object.values(d?.query?.pages || {})
+        .filter(p => p.imageinfo?.[0]?.mime?.startsWith("image/"))
         .map(p => ({
           source: "JK Images",
           title: p.title.replace(/^File:/, ""),
-          snippet: "High-resolution public media result",
+          snippet: "Public media result",
           image: p.imageinfo[0].thumburl || p.imageinfo[0].url,
           url: p.imageinfo[0].url
         }));
     }
 
     async function fetchCode(q) {
-      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=8`;
-      const res = await fetch(url);
-      if (!res.ok) return [];
-      const data = await res.json();
-      return (data?.items || []).map(r => ({
-        source: `JK Code • ${r.language || "Project"}`,
-        title: r.full_name,
-        snippet: r.description || "Open-source project repository",
-        url: r.html_url
+      const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=8`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return (d?.items || []).map(x => ({
+        source: `JK Code • ${x.language || "Project"}`,
+        title: x.full_name,
+        snippet: x.description || "Open-source project repository",
+        url: x.html_url
       }));
     }
 
     async function runSearch(q) {
       lastQuery = q;
-      app.innerHTML = `<div class="status">Searching JK Search index for "<b>${esc(q)}</b>"...</div>`;
-
+      app.innerHTML = `<div class="status">Searching JK Search for "<b>${esc(q)}</b>"...</div>`;
       let items = [];
       try {
-        if (currentTab === "knowledge") {
-          items = await fetchKnowledge(q);
-        } else if (currentTab === "images") {
-          items = await fetchImages(q);
-        } else if (currentTab === "code") {
-          items = await fetchCode(q);
-        } else {
-          const [know, code] = await Promise.all([
-            fetchKnowledge(q).catch(() => []),
-            fetchCode(q).catch(() => [])
-          ]);
-          items = [...know, ...code.slice(0, 4)];
+        if (currentTab === "knowledge") items = await fetchKnowledge(q);
+        else if (currentTab === "images") items = await fetchImages(q);
+        else if (currentTab === "code") items = await fetchCode(q);
+        else {
+          const [k, c] = await Promise.all([fetchKnowledge(q).catch(() => []), fetchCode(q).catch(() => [])]);
+          items = [...k, ...c.slice(0, 4)];
         }
-      } catch {
-        items = [];
-      }
+      } catch { items = []; }
 
-      const cardsHtml = items.length
-        ? items.map(it => `
+      app.innerHTML = `
+        <div class="status"><b>${items.length}</b> results in JK Search for "<b>${esc(q)}</b>"</div>
+        <div class="grid">${
+          items.length ? items.map(it => `
             <article class="card">
               <div class="source">${esc(it.source)}</div>
               ${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />` : ""}
@@ -356,16 +190,9 @@
                 <a class="btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Open Page</a>
                 <button class="btn-sm" onclick="navigator.clipboard?.writeText('${esc(it.url)}')">Copy Link</button>
               </div>
-            </article>
-          `).join("")
-        : `<div class="card"><div class="snippet">No results found in JK Search for "${esc(q)}". Try a different keyword.</div></div>`;
-
-      app.innerHTML = `
-        <div class="status">
-          <span><b>${items.length}</b> results in JK Search for "<b>${esc(q)}</b>"</span>
-          <span>Section: <b>${esc(currentTab.toUpperCase())}</b></span>
-        </div>
-        <div class="grid">${cardsHtml}</div>`;
+            </article>`).join("")
+          : `<div class="card"><div class="snippet">No results found for "${esc(q)}".</div></div>`
+        }</div>`;
     }
   </script>
 </body>
