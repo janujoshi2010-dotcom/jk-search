@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JK Search — Private Web Search</title>
+  <meta name="referrer" content="no-referrer" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+    body {
+      background: #0b0f19;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .brand h1 { font-size: 46px; letter-spacing: 1px; color: #38bdf8; }
+    .brand p { font-size: 14px; color: #94a3b8; margin-top: 6px; }
+    .search-box {
+      width: 100%;
+      max-width: 680px;
+      background: #131b2e;
+      border: 1px solid #26334d;
+      border-radius: 30px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 16px;
+      padding: 10px 8px;
+    }
+    .search-box button {
+      background: #0ea5e9;
+      color: #fff;
+      border: none;
+      border-radius: 22px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .search-box button:hover { background: #0284c7; }
+    .engines {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .engine-btn {
+      background: #162036;
+      color: #cbd5e1;
+      border: 1px solid #26334d;
+      border-radius: 18px;
+      padding: 7px 15px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .engine-btn.active {
+      background: #0ea5e9;
+      color: #fff;
+      border-color: #0ea5e9;
+    }
+    .footer {
+      position: fixed;
+      bottom: 14px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <h1>JK Search</h1>
+    <p>Private • No Tracking • No History • Made in India</p>
+  </div>
+
+  <form class="search-box" id="searchForm">
+    <input type="text" id="query" placeholder="Search the web privately..." autocomplete="off" required />
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="engines" id="engines">
+    <button class="engine-btn active" data-url="https://duckduckgo.com/?q=">Private (DuckDuckGo)</button>
+    <button class="engine-btn" data-url="https://www.google.com/search?q=">Google</button>
+    <button class="engine-btn" data-url="https://www.bing.com/search?q=">Bing</button>
+    <button class="engine-btn" data-url="https://search.brave.com/search?q=">Brave</button>
+    <button class="engine-btn" data-url="https://en.wikipedia.org/wiki/Special:Search?search=">Wikipedia</button>
+  </div>
+
+  <div class="footer">JK Company • Zero Cookies & Zero Search History</div>
+
+  <script>
+    let currentEngine = "https://duckduckgo.com/?q=";
+    const buttons = document.querySelectorAll(".engine-btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentEngine = btn.dataset.url;
+      });
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("query").value.trim();
+      if (!q) return;
+      const url = currentEngine + encodeURIComponent(q);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
