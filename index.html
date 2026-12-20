@@ -15,7 +15,36 @@
       flex-direction: column;
     }
 
-    /* Home Screen (Google-style centered) */
+    /* Home Top Bar (like Google) */
+    .home-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      font-size: 13px;
+    }
+    .home-top a {
+      color: #e8eaed;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .home-top a:hover { text-decoration: underline; }
+    .avatar-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Home Center */
     .home {
       flex: 1;
       display: flex;
@@ -23,23 +52,25 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      margin-top: -60px;
+      margin-top: -50px;
     }
-    .brand-logo {
-      font-size: 64px;
+    .g-logo {
+      font-size: 72px;
       font-weight: 700;
-      letter-spacing: -1px;
+      letter-spacing: -2px;
       margin-bottom: 26px;
       user-select: none;
     }
-    .brand-logo span:nth-child(1) { color: #4285f4; }
-    .brand-logo span:nth-child(2) { color: #ea4335; }
-    .brand-logo span:nth-child(3) { color: #fbbc05; }
-    .brand-logo span:nth-child(4) { color: #34a853; }
-    .brand-logo span:nth-child(5) { color: #4285f4; }
-    .brand-logo span:nth-child(6) { color: #ea4335; }
-    .brand-logo span:nth-child(7) { color: #fbbc05; }
-    .brand-logo span:nth-child(8) { color: #34a853; }
+    @media (max-width: 520px) { .g-logo { font-size: 52px; } }
+    .g-logo span:nth-child(1) { color: #4285f4; }
+    .g-logo span:nth-child(2) { color: #ea4335; }
+    .g-logo span:nth-child(3) { color: #fbbc05; }
+    .g-logo span:nth-child(4) { color: #4285f4; }
+    .g-logo span:nth-child(5) { color: #34a853; }
+    .g-logo span:nth-child(6) { color: #ea4335; }
+    .g-logo span:nth-child(7) { color: #fbbc05; }
+    .g-logo span:nth-child(8) { color: #34a853; }
+    .g-logo .sp { display: inline-block; width: 12px; }
 
     .search-bar {
       width: 100%;
@@ -50,13 +81,12 @@
       border-radius: 24px;
       display: flex;
       align-items: center;
-      padding: 0 14px 0 18px;
-      gap: 10px;
+      padding: 0 14px 0 16px;
+      gap: 12px;
     }
     .search-bar:hover, .search-bar:focus-within {
-      background: #303134;
-      border-color: rgba(223,225,229,0);
-      box-shadow: 0 1px 6px rgba(0,0,0,0.45);
+      border-color: transparent;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
     }
     .search-bar input {
       flex: 1;
@@ -66,9 +96,10 @@
       color: #e8eaed;
       font-size: 16px;
     }
-    .search-icon { color: #9aa0a6; font-size: 16px; }
+    .icon-svg { width: 20px; height: 20px; flex-shrink: 0; color: #9aa0a6; }
+
     .home-btns {
-      margin-top: 24px;
+      margin-top: 28px;
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -84,11 +115,13 @@
       cursor: pointer;
     }
     .g-btn:hover { border-color: #5f6368; }
-    .tagline {
-      margin-top: 20px;
+    .lang-line {
+      margin-top: 24px;
       font-size: 13px;
-      color: #9aa0a6;
+      color: #bdc1c6;
+      text-align: center;
     }
+    .lang-line span { color: #8ab4f8; margin: 0 4px; }
 
     /* Results Header */
     .results-header {
@@ -97,17 +130,18 @@
       z-index: 20;
       background: #202124;
       border-bottom: 1px solid #3c4043;
-      padding: 16px 24px 0;
+      padding: 18px 24px 0;
     }
     .rh-top {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       flex-wrap: wrap;
     }
     .rh-logo {
       font-size: 26px;
       font-weight: 700;
+      letter-spacing: -0.5px;
       cursor: pointer;
       white-space: nowrap;
       user-select: none;
@@ -115,15 +149,16 @@
     .rh-logo span:nth-child(1) { color: #4285f4; }
     .rh-logo span:nth-child(2) { color: #ea4335; }
     .rh-logo span:nth-child(3) { color: #fbbc05; }
-    .rh-logo span:nth-child(4) { color: #34a853; }
-    .rh-logo span:nth-child(5) { color: #4285f4; }
+    .rh-logo span:nth-child(4) { color: #4285f4; }
+    .rh-logo span:nth-child(5) { color: #34a853; }
     .rh-logo span:nth-child(6) { color: #ea4335; }
     .rh-logo span:nth-child(7) { color: #fbbc05; }
     .rh-logo span:nth-child(8) { color: #34a853; }
+    .rh-logo .sp { display: inline-block; width: 6px; }
 
     .rh-form {
       flex: 1;
-      max-width: 650px;
+      max-width: 690px;
       min-width: 240px;
       height: 44px;
       background: #303134;
@@ -144,16 +179,17 @@
     .rh-form button {
       background: transparent;
       border: none;
-      color: #8ab4f8;
-      font-size: 15px;
-      font-weight: 600;
       cursor: pointer;
+      color: #8ab4f8;
+      display: flex;
+      align-items: center;
     }
+
     .rh-tabs {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       margin-top: 14px;
-      margin-left: 120px;
+      margin-left: 148px;
       flex-wrap: wrap;
     }
     @media (max-width: 720px) { .rh-tabs { margin-left: 0; } }
@@ -173,8 +209,8 @@
 
     /* Results Body */
     .results-body {
-      max-width: 760px;
-      margin-left: 144px;
+      max-width: 720px;
+      margin-left: 172px;
       padding: 14px 20px 40px;
       flex: 1;
     }
@@ -182,11 +218,9 @@
     .stats {
       font-size: 13px;
       color: #9aa0a6;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    .result-item {
-      margin-bottom: 26px;
-    }
+    .result-item { margin-bottom: 28px; }
     .res-site-row {
       display: flex;
       align-items: center;
@@ -194,22 +228,20 @@
       margin-bottom: 4px;
     }
     .favicon {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: #303134;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: #e8eaed;
-      overflow: hidden;
       flex-shrink: 0;
     }
-    .favicon img { width: 16px; height: 16px; }
-    .res-site-name { font-size: 14px; color: #dadce0; line-height: 1.2; }
-    .res-url { font-size: 12px; color: #bdc1c6; line-height: 1.2; word-break: break-all; }
+    .res-site-name { font-size: 14px; color: #dadce0; line-height: 1.25; }
+    .res-url { font-size: 12px; color: #bdc1c6; line-height: 1.25; word-break: break-all; }
     .res-title {
       display: inline-block;
       font-size: 20px;
@@ -227,8 +259,8 @@
     .sitelinks {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px 20px;
-      margin: 12px 0 0 22px;
+      gap: 14px 24px;
+      margin: 14px 0 0 24px;
     }
     .sitelink a {
       color: #8ab4f8;
@@ -239,7 +271,8 @@
     .sitelink p {
       font-size: 13px;
       color: #9aa0a6;
-      margin-top: 2px;
+      margin-top: 3px;
+      line-height: 1.4;
     }
 
     /* Images Grid */
@@ -271,14 +304,19 @@
 
     footer {
       background: #171717;
-      border-top: 1px solid #3c4043;
-      padding: 12px 24px;
-      font-size: 13px;
       color: #9aa0a6;
+      font-size: 14px;
+    }
+    .foot-top {
+      padding: 12px 28px;
+      border-bottom: 1px solid #3c4043;
+    }
+    .foot-bottom {
+      padding: 12px 28px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
     }
   </style>
 </head>
@@ -290,7 +328,6 @@
     let currentTab = "all";
     let lastQuery = "";
 
-    // Built-in official site index (shows at #1 position, just like Google)
     const SITE_INDEX = [
       {
         keys: ["youtube", "yt", "you tube"],
@@ -319,9 +356,7 @@
         url: "https://www.instagram.com/",
         title: "Instagram",
         snippet: "Create an account or log in to Instagram. Share photos, Reels, and stories with friends.",
-        sitelinks: [
-          { t: "Reels", d: "Watch trending short videos.", u: "https://www.instagram.com/reels/" }
-        ]
+        sitelinks: [{ t: "Reels", d: "Watch trending short videos.", u: "https://www.instagram.com/reels/" }]
       },
       {
         keys: ["whatsapp", "whatsapp web", "wa"],
@@ -329,9 +364,7 @@
         url: "https://web.whatsapp.com/",
         title: "WhatsApp Web",
         snippet: "Quickly send and receive WhatsApp messages right from your computer browser.",
-        sitelinks: [
-          { t: "WhatsApp Download", d: "Get WhatsApp for Windows & Mobile.", u: "https://www.whatsapp.com/download" }
-        ]
+        sitelinks: [{ t: "WhatsApp Download", d: "Get WhatsApp for Windows & Mobile.", u: "https://www.whatsapp.com/download" }]
       },
       {
         keys: ["facebook", "fb"],
@@ -369,29 +402,42 @@
 
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
-    function logoSpans() {
-      return `<span>J</span><span>K</span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>`;
+    function logoHTML() {
+      return `<span>J</span><span>K</span><span class="sp"></span><span>S</span><span>e</span><span>a</span><span>r</span><span>c</span><span>h</span>`;
+    }
+
+    function searchSVG() {
+      return `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;
     }
 
     function renderHome() {
       lastQuery = "";
       root.innerHTML = `
+        <div class="home-top">
+          <a id="topImages">Images</a>
+          <a id="topApps">JK Stream</a>
+          <div class="avatar-dot">J</div>
+        </div>
         <main class="home">
-          <div class="brand-logo">${logoSpans()}</div>
+          <div class="g-logo">${logoHTML()}</div>
           <form class="search-bar" id="homeForm">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="homeInput" placeholder="Search the web on JK Search..." autocomplete="off" autofocus required />
+            ${searchSVG()}
+            <input type="text" id="homeInput" placeholder="Search JK Search" autocomplete="off" autofocus required />
           </form>
           <div class="home-btns">
             <button class="g-btn" id="btnSearch">JK Search</button>
-            <button class="g-btn" id="btnYT">YouTube</button>
-            <button class="g-btn" id="btnJKStream">JK Stream</button>
+            <button class="g-btn" id="btnYT">I'm Feeling Lucky</button>
           </div>
-          <div class="tagline">Private • No Tracking • No History Saved • JK Company (Made in India)</div>
+          <div class="lang-line">
+            JK Search offered in: <span>English</span> <span>हिन्दी</span> <span>छत्तीसगढ़ी</span>
+          </div>
         </main>
         <footer>
-          <span>India • JK Search</span>
-          <span>100% Independent • Zero Cookies</span>
+          <div class="foot-top">India</div>
+          <div class="foot-bottom">
+            <span>JK Company • Made in India</span>
+            <span>Privacy • No Tracking • No History</span>
+          </div>
         </footer>
       `;
 
@@ -401,8 +447,9 @@
       };
       document.getElementById("homeForm").addEventListener("submit", e => { e.preventDefault(); go(); });
       document.getElementById("btnSearch").addEventListener("click", go);
-      document.getElementById("btnYT").addEventListener("click", () => runSearch("youtube"));
-      document.getElementById("btnJKStream").addEventListener("click", () => runSearch("jk stream"));
+      document.getElementById("btnYT").addEventListener("click", () => { currentTab = "all"; runSearch("youtube"); });
+      document.getElementById("topImages").addEventListener("click", () => { currentTab = "images"; runSearch("India"); });
+      document.getElementById("topApps").addEventListener("click", () => { currentTab = "all"; runSearch("jk stream"); });
     }
 
     function getSiteMatches(q) {
@@ -452,10 +499,10 @@
       root.innerHTML = `
         <header class="results-header">
           <div class="rh-top">
-            <div class="rh-logo" id="rhLogo">${logoSpans()}</div>
+            <div class="rh-logo" id="rhLogo">${logoHTML()}</div>
             <form class="rh-form" id="rhForm">
               <input type="text" id="rhInput" value="${esc(q)}" autocomplete="off" required />
-              <button type="submit">🔍</button>
+              <button type="submit">${searchSVG()}</button>
             </form>
           </div>
           <div class="rh-tabs">
@@ -468,8 +515,11 @@
           <div class="stats">Searching JK Search...</div>
         </main>
         <footer>
-          <span>India • JK Search</span>
-          <span>Private Search • No History Saved</span>
+          <div class="foot-top">India</div>
+          <div class="foot-bottom">
+            <span>JK Search • JK Company</span>
+            <span>Private • No Tracking</span>
+          </div>
         </footer>
       `;
 
@@ -506,12 +556,11 @@
         const code = await fetchCode(q).catch(() => []);
         const sec = ((performance.now() - t0) / 1000).toFixed(2);
         resBody.innerHTML = `
-          <div class="stats">About ${code.length} code results (${sec} seconds)</div>
-          ${code.map(it => renderResultCard(it)).join("") || `<div class="res-snippet">No code repositories found.</div>`}`;
+          <div class="stats">About ${code.length} results (${sec} seconds)</div>
+          ${code.map(renderResultCard).join("") || `<div class="res-snippet">No code repositories found.</div>`}`;
         return;
       }
 
-      // ALL Tab: Official site match (#1 top) + Wikipedia + GitHub
       const topSites = getSiteMatches(q);
       const [wiki, code] = await Promise.all([
         fetchKnowledge(q).catch(() => []),
